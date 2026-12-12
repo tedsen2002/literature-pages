@@ -1,4 +1,19 @@
 const SEARCH_SYNONYMS = [{"zh": ["肝癌", "肝細胞癌"], "en": ["HCC", "hepatocellular"]}, {"zh": ["胰臟癌", "胰腺癌"], "en": ["pancreatic", "pancreas"]}, {"zh": ["直腸癌"], "en": ["rectal", "rectum"]}, {"zh": ["肺癌"], "en": ["lung cancer", "NSCLC", "SCLC"]}, {"zh": ["前列腺", "攝護腺"], "en": ["prostate"]}, {"zh": ["乳癌"], "en": ["breast cancer"]}, {"zh": ["腦轉移"], "en": ["brain metastases", "brain metastasis", "brain metastatic"]}, {"zh": ["腦瘤", "膠質瘤", "膠質母細胞瘤"], "en": ["glioma", "glioblastoma", "brain tumor", "brain tumour", "ependymoma"]}, {"zh": ["寡轉移"], "en": ["oligometastatic", "oligometastasis", "oligometastases", "oligoprogressive", "oligoprogression"]}, {"zh": ["骨轉移"], "en": ["bone metastases", "bone metastasis", "spine metastases", "spinal metastases"]}, {"zh": ["放射手術"], "en": ["radiosurgery", "SRS"]}, {"zh": ["立體定位"], "en": ["SBRT", "SABR", "stereotactic"]}, {"zh": ["質子"], "en": ["proton"]}, {"zh": ["低分次", "大分割"], "en": ["hypofractionation", "hypofractionated"]}, {"zh": ["超低分次", "超大分割"], "en": ["ultrahypofractionation", "ultra-hypofractionation", "ultrahypofractionated", "ultra-hypofractionated"]}, {"zh": ["全腦"], "en": ["WBRT", "whole brain", "whole-brain"]}, {"zh": ["同步化", "化放療", "化學放射"], "en": ["chemoradiotherapy", "chemoradiation"]}, {"zh": ["全程前導", "全程新輔助"], "en": ["TNT", "total neoadjuvant"]}, {"zh": ["荷爾蒙", "雄性素"], "en": ["ADT", "androgen deprivation"]}, {"zh": ["免疫治療"], "en": ["immunotherapy", "immune checkpoint", "PD-1", "PD-L1"]}, {"zh": ["器官保留", "觀察等待"], "en": ["organ preservation", "watch-and-wait", "watch and wait"]}, {"zh": ["加強照射", "追加劑量"], "en": ["boost"]}, {"zh": ["部分乳房"], "en": ["partial breast", "PBI", "APBI"]}, {"zh": ["近接"], "en": ["brachytherapy"]}, {"zh": ["再照射", "再次放療"], "en": ["re-irradiation", "reirradiation"]}, {"zh": ["生活品質"], "en": ["quality of life", "QoL"]}, {"zh": ["統合分析"], "en": ["meta-analysis", "meta analysis"]}];
+// Normalize only known trial names. Do not remove punctuation from DOI or ordinary search terms.
+function trialNormalizer(names) {
+  const norm = text => text.toLowerCase();
+  const compact = text => norm(text).replaceAll("-", "");
+  const variants = [...names].sort((a,b) => b.length-a.length).map(name =>
+    [new RegExp("\\b"+compact(name).split("").join("[ -]*")+"\\b","g"), norm(name)]);
+  return input => {
+    let query = input.normalize("NFKC").toLowerCase().replace(/[‐‑‒–—−]/g, "-");
+    for (const [pattern, name] of variants) query = query.replace(pattern, name);
+    return query;
+  };
+}
+
+if (typeof module !== "undefined") module.exports = trialNormalizer;
+const normalizeTrial = trialNormalizer(["Brazil-TNT", "CHHiP", "FAST-Forward", "FLAME", "HYPART", "HYPO-RT-PC", "HYPRO", "HypoG-01", "LUSTRE", "MC1635", "MIRAGE", "NRG-GU005", "PACE-A", "PACE-B", "PACE-C", "PACE-NODES", "PRELUMEN", "PROFIT", "RAPIDO", "STELLAR", "TNTCRT", "TOFFEE", "UNION"]);
 
 const queryParams = new URLSearchParams(window.location.search);
 const FILTER_PARAMS = [
@@ -52,8 +67,9 @@ function applyInitialQueryParams(root) {
 }
 
 function searchTokens(root) {
-  return (controlValue(root, ".filter-search") || "")
-    .toLowerCase()
+  return normalizeTrial(controlValue(root, ".filter-search") || "")
+    .replace(/([\p{Script=Han}])([a-z0-9])/gu, "$1 $2")
+    .replace(/([a-z0-9])([\p{Script=Han}])/gu, "$1 $2")
     .replace(/https?:\/\/(dx\.)?doi\.org\//g, " ")
     .replace(/\b(pmid|doi)\s*:/g, " ")
     .split(/[\s、，,；;]+/)
@@ -96,8 +112,7 @@ function termMatches(item, token) {
   return haystack.includes(token);
 }
 
-function itemMatches(item, root) {
-  const tokens = searchTokens(root);
+function itemMatches(item, root, tokens = searchTokens(root)) {
   const cancer = controlValue(root, ".filter-cancer");
   const theme = controlValue(root, ".filter-theme");
   const priority = controlValue(root, ".filter-priority");
@@ -115,9 +130,11 @@ function itemMatches(item, root) {
   return true;
 }
 
-function compareItems(mode) {
+function compareItems(mode, tokens = []) {
+  const rank = item => tokens.includes(item.dataset.trial) ? (item.dataset.primary ? 0 : 1) : 2;
   return (left, right) => {
     let diff = 0;
+    if (!mode && tokens.length) diff = rank(left) - rank(right);
     if (mode === "published") diff = (right.dataset.published || "").localeCompare(left.dataset.published || "");
     if (mode === "added") diff = (right.dataset.added || "").localeCompare(left.dataset.added || "");
     if (mode === "priority") diff = (left.dataset.rank || "9").localeCompare(right.dataset.rank || "9");
@@ -133,8 +150,9 @@ function sortFilterItems(root, items) {
     groups.get(item.parentElement).push(item);
   });
   const mode = controlValue(root, ".filter-sort");
+  const compare = compareItems(mode, searchTokens(root));
   groups.forEach((children, parent) => {
-    children.sort(compareItems(mode)).forEach((child) => parent.appendChild(child));
+    children.sort(compare).forEach((child) => parent.appendChild(child));
   });
 }
 
@@ -203,9 +221,10 @@ function applyFilterRoot(root) {
   const itemSelector = root.dataset.filterItems || ".filter-item";
   const items = Array.from(target.querySelectorAll(itemSelector));
   sortFilterItems(root, items);
+  const tokens = searchTokens(root);
   let count = 0;
   items.forEach((item) => {
-    const visible = itemMatches(item, root);
+    const visible = itemMatches(item, root, tokens);
     item.classList.toggle("hidden", !visible);
     if (visible) count += 1;
   });
