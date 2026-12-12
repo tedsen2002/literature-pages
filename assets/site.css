@@ -182,6 +182,7 @@ details,
 .tag-series { border-color: #9e77ed; color: #53389e; background: #f9f5ff; }
 .tag-scope { border-style: dashed; color: var(--muted); }
 .tag-auto { border-style: dashed; }
+.tag-topic { color: var(--accent); background: white; font-weight: 600; }
 .article-source {
   margin-top: .3rem;
   color: var(--muted);
