@@ -190,6 +190,46 @@ dialog::backdrop{background:#0b233a88}body:has(dialog[open]){overflow:hidden}
 .conclusions>.timeline{border:0;padding:0}
 .conclusions>.timeline h2{display:none}
 .conclusions>.timeline .section-title{justify-content:flex-end}
+
+.search-guide{
+  --guide-accent:var(--teal,var(--accent));
+  --guide-dim:var(--dim,var(--muted));
+  margin:14px 0 18px;padding:16px 20px 12px;
+  background:white;border:1px solid var(--line);border-radius:var(--radius,8px);
+  overflow-wrap:anywhere
+}
+.search-guide[hidden]{display:none}
+.guide-top,.guide-meta{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:var(--guide-dim);font-size:13px}
+.guide-top b,.guide-links b{color:var(--guide-accent);font-size:14px}
+.guide-top select{max-width:100%;font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:white;color:inherit}
+.guide-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,32%);gap:16px 32px;margin-top:8px;align-items:start}
+.guide-body>div:only-child{grid-column:1/-1}
+.search-guide h2{font-size:20px;line-height:1.45;margin:0 0 5px;text-wrap:pretty}
+.search-guide p{margin:0;font-size:15px;line-height:1.75;text-wrap:pretty}
+.search-guide a{font-weight:600;color:var(--blue,var(--accent));text-decoration:none}
+.search-guide a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-meta{margin-top:8px}
+.guide-meta a,.guide-point a{font-size:14px}
+.guide-links{border-radius:9px;background:var(--bg);padding:9px 14px}
+.guide-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--guide-accent);padding:7px 0;font-size:14px;line-height:1.5}
+.guide-links a+a{border-top:1px solid var(--line)}
+.guide-links small{display:block;font-size:13px;font-weight:400;color:var(--guide-dim)}
+.search-guide details{background:transparent;border:none;margin-top:10px;border-top:1px solid var(--line);border-radius:0}
+.search-guide summary{padding:10px 0 0;color:var(--guide-accent);font-size:14px;cursor:pointer}
+.search-guide details[open] summary{padding-bottom:2px}
+.guide-point{margin:12px 0;font-size:15px}
+.guide-point p{margin:4px 0}
+.guide-point a{display:inline-block;margin-right:14px}
+.search-guide details small{color:var(--guide-dim);font-size:13px}
+@media(max-width:760px){
+  .search-guide{padding:13px 14px}
+  .guide-body{grid-template-columns:1fr;gap:10px}
+  .guide-top{gap:4px 10px}
+  .guide-top select{flex:0 0 100%;width:100%;min-height:40px}
+  .search-guide h2{font-size:18px}
+  .guide-links{padding:8px 12px 3px}
+  .guide-links a{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -221,6 +261,7 @@ dialog::backdrop{background:#0b233a88}body:has(dialog[open]){overflow:hidden}
           <button id="reset" hidden>清除篩選</button>
         </div>
       </div>
+      <section class="search-guide" id="search-guide" aria-label="相關臨床問題" hidden></section>
       <div id="results"></div>
     </div>
   </main>
@@ -295,7 +336,8 @@ function makeSearch(records, synonyms) {
   }
   return input => {
     const words = prepare(input), tests = words.map(match);
-    const name = [...names].find(n => words.includes(norm(n)));
+    const trials = [...names].filter(n => words.includes(norm(n)));
+    const name = trials[0];
     const hits = index.filter(entry => tests.every(test => test(entry)));
     function rank({r,heading}) {
       if (name && r.series === name && !r.reference) return r.main ? 0 : 1;
@@ -303,35 +345,18 @@ function makeSearch(records, synonyms) {
       if (r.reference) return 4;
       return words.some(t => heading.includes(t)) ? 2 : 3;
     }
-    return {name, rows:hits.sort((a,b) => rank(a)-rank(b)).map(e => e.r)};
+    return {name, words, trials, rows:hits.sort((a,b) => rank(a)-rank(b)).map(e => e.r)};
   };
 }
 
 if (typeof module !== "undefined") module.exports = makeSearch;
 </script>
-<script>const $ = id => document.getElementById(id);
-const data = JSON.parse($("data").textContent);
-const {records, localized} = data;
-const cancers = [...new Set(data.groups.map(g => g.cancer))];
-const byId = new Map(records.map(r => [r.id,r]));
-const search = makeSearch(records, data.synonyms);
-const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
+<script>const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
   .replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const hasTable = r => ["draft","reviewed"].includes(r.status);
 const cancerNames = {prostate:"前列腺癌", lung:"肺癌", breast:"乳癌", rectum:"直腸癌",
   oligomets:"寡轉移", pancreas:"胰臟癌", HCC:"肝細胞癌", "CNS tumors":"中樞神經腫瘤",
   endometrial:"子宮內膜癌", "head and neck":"頭頸癌", esophageal:"食道癌", lymphoma:"淋巴瘤",
   "knee osteoarthritis":"膝骨關節炎"};
-const shortcuts = {
-  prostate:["PACE-B","HYPO-RT-PC","FLAME","MIRAGE","NRG-GU005","PACE-NODES","PCG GU003"],
-  rectum:["STELLAR","PRODIGE 23","UNION","RAPIDO","STAR-TREC"],
-  breast:["FAST-Forward","HypoG-01","MC1635","PMRT"],
-  lung:["LUSTRE","CHISEL","KEYNOTE-867","TREASURE"],
-  oligomets:["NRG-BR002","ADOPT","SABRINA","骨轉移"],
-  "CNS tumors":["ROADS","PRIDE","APPROACH","膠質母細胞瘤","腦轉移"],
-  HCC:["RTOG 1112","TACE","HCC SBRT","HCC 質子"],
-  pancreas:["MASTERPLAN","RTOG 0848","NCT02704156","胰臟癌 SBRT"]
-};
 const questions = {
   omd_general_evidence_selection_design:["選案與試驗設計","寡轉移加做局部治療，哪些研究能回答存活問題？"],
   omd_liver_lung_abdominal_local_ablation:["肝、肺與腹腔消融","肝、肺或腹腔寡轉移，局部治療如何選擇？"],
@@ -375,7 +400,7 @@ const questions = {
   lung_particle_therapy_evidence:["粒子治療","質子與光子治療的肺部及心臟風險有何差別？"],
   lung_planning_motion_qa_imaging:["呼吸管理與計畫品質","呼吸管理與計畫審查能改善什麼？"],
   lung_cross_disease_context:["跨癌別研究","跨癌別的放療研究能回答哪些肺癌問題？"],
-  prostate_localized_definitive_rt_choices:["局限性根治放療"],
+  prostate_localized_definitive_rt_choices:["局限性根治放療","局限性前列腺癌如何選擇根治放療的分次？"],
   prostate_focal_boost_dose_intensification:["局部加強與劑量強化","局部加強照射能改善哪些治療結果？"],
   prostate_pelvic_nodal_high_risk_integration:["高風險與骨盆淋巴","高風險患者的照射範圍與荷爾蒙治療如何搭配？"],
   prostate_postoperative_salvage_bed_rt:["術後與挽救放療","術後何時照射？如何選擇分次與合併治療？"],
@@ -384,6 +409,96 @@ const questions = {
   prostate_particle_therapy_evidence:["粒子治療","粒子治療的療效、毒性與生活品質證據如何？"],
   prostate_mri_adaptive_planning_diagnostics:["影像與治療規劃","影像導引與適應性放療如何影響治療？"],
   prostate_implementation_access_value:["醫療可近性與價值","放療的可近性與成本如何影響實務選擇？"]
+};
+
+// Both pages pass all filtered hits, before pagination. For a named trial,
+// mentions and related documents do not count as reports of the trial.
+function clinicalHits(rows, catalog) {
+  return rows.map(r=>({group:r.group,cancer:r.cancer,pmid:r.pmid,
+    trial:r.reference ? "" : r.series || catalog.names[r.pmid]}));
+}
+function relatedQuestions(rows, words, names, catalog) {
+  if (!words.some(w=>w.length>1 || /\p{Script=Han}/u.test(w))) return [];
+  const matches = new Map();
+  for (const {group, cancer, pmid, trial} of rows) {
+    if (!catalog.topics[group] || !questions[group] || (names.length && !names.includes(trial))) continue;
+    if (!matches.has(group)) matches.set(group, {group,cancer,count:0,pmids:new Set()});
+    const match = matches.get(group);
+    match.count++;
+    if (pmid) match.pmids.add(pmid);
+  }
+  for (const match of matches.values()) {
+    const score = p => p.pmids.filter(id=>match.pmids.has(id)).length;
+    match.comparisons = (catalog.presets[match.group] || []).filter(p=>score(p)>0)
+      .sort((a,b)=>score(b)-score(a));
+  }
+  return [...matches.values()].sort((a,b)=>b.count-a.count ||
+    b.comparisons.length-a.comparisons.length || a.group.localeCompare(b.group));
+}
+
+function guideContent(match, catalog, base) {
+  const {group,cancer,comparisons} = match;
+  const {lead,points,as_of} = catalog.topics[group];
+  const url = new URLSearchParams({cancer:cancer==="CNS tumors"?"cns":cancer.toLowerCase(),topic:group});
+  const links = comparisons.map(({title,pmids})=>{
+    const params = new URLSearchParams(url);
+    params.set("view","compare");
+    params.set("papers",pmids.join(","));
+    const names = [...new Set(pmids.map(id=>catalog.names[id]).filter(Boolean))];
+    return `<a href="${esc(base+"?"+params)}"><span>${esc(title)}${names.length>1 ? `<small>${esc(names.join(" · "))}</small>` : ""}</span><span aria-hidden="true">→</span></a>`;
+  });
+  return `<div class="guide-body">
+    <div><h2>${esc(questions[group][1])}</h2>
+      <p>${esc(lead)}</p>
+      <div class="guide-meta"><a href="${esc(base+"?"+url)}">完整臨床問題 ↗</a><span>綜合結論截至 ${esc(as_of || catalog.as_of)}</span></div>
+    </div>
+    ${links.length ? `<div class="guide-links"><b>研究比較</b>${links.join("")}</div>` : ""}
+  </div>
+  <details><summary>結論依據與來源</summary>
+    ${points.map(([heading,body,ids])=>`<div class="guide-point"><b>${esc(heading)}</b><p>${esc(body)}</p>
+      ${ids.map(id=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/">PMID ${esc(id)} ↗</a>`).join(" ")}</div>`).join("")}
+    <small>依本題代表文獻整理，部分資料限於摘要。</small>
+  </details>`;
+}
+
+function showSearchGuide(root, rows, words, names, catalog, base) {
+  const matches = relatedQuestions(rows,words,names,catalog);
+  root.hidden = !matches.length;
+  if (!matches.length) { root.replaceChildren(); return; }
+  const label = m => cancerNames[m.cancer]+" · "+questions[m.group][0]+
+    (names.length ? "（直接報告 "+m.count+" 篇）" : "（"+m.count+" 篇）");
+  const picker = matches.length===1 ? `<span>${esc(label(matches[0]))}</span>` :
+    `<select aria-label="切換相關臨床問題">${matches.map(m=>`<option>${esc(label(m))}</option>`).join("")}</select>`;
+  root.innerHTML = `<div class="guide-top"><b>相關臨床問題${matches.length>1?" · "+matches.length+" 題":""}</b>${picker}</div><div class="guide-answer"></div>`;
+  const show = m => root.querySelector(".guide-answer").innerHTML=guideContent(m,catalog,base);
+  const select = root.querySelector("select");
+  if (select) select.onchange = ()=>show(matches[select.selectedIndex]);
+  show(matches[0]);
+}
+
+if (typeof module !== "undefined") module.exports = {clinicalHits, relatedQuestions, guideContent, questions};
+</script>
+<script>const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const {records, localized} = data;
+const cancers = [...new Set(data.groups.map(g => g.cancer))];
+const byId = new Map(records.map(r => [r.id,r]));
+const search = makeSearch(records, data.synonyms);
+const guideCatalog = {
+  topics:Object.fromEntries(data.groups.filter(g=>g.synthesis).map(g=>[g.slug,{...g.synthesis,as_of:g.asOf}])),
+  presets:data.presets,
+  names:Object.fromEntries(records.filter(r=>r.design).map(r=>[r.pmid,r.design.trial.split("｜")[0]]))
+};
+const hasTable = r => ["draft","reviewed"].includes(r.status);
+const shortcuts = {
+  prostate:["PACE-B","HYPO-RT-PC","FLAME","MIRAGE","NRG-GU005","PACE-NODES","PCG GU003"],
+  rectum:["STELLAR","PRODIGE 23","UNION","RAPIDO","STAR-TREC"],
+  breast:["FAST-Forward","HypoG-01","MC1635","PMRT"],
+  lung:["LUSTRE","CHISEL","KEYNOTE-867","TREASURE"],
+  oligomets:["NRG-BR002","ADOPT","SABRINA","骨轉移"],
+  "CNS tumors":["ROADS","PRIDE","APPROACH","膠質母細胞瘤","腦轉移"],
+  HCC:["RTOG 1112","TACE","HCC SBRT","HCC 質子"],
+  pancreas:["MASTERPLAN","RTOG 0848","NCT02704156","胰臟癌 SBRT"]
 };
 const indexes = data.groups.filter(g=>g.indexed);
 const selections = new Map(indexes.map(g=>[g.slug,new Set()]));
@@ -513,12 +628,15 @@ function row(r) {
     <div class="tools">${hasTable(r) ? `<button class="link" data-paper="${r.id}" data-table="yes">臨床表 ↗</button>` : ""}${r.design ? pick(r) : ""}</div>
     </article>`;
 }
-function renderList() {
+function renderList(refreshGuide=true) {
   const query = $("query").value.trim();
-  let {rows, name} = view==="library" ? search(query) : {rows:view==="topics" ? topicRows(topic) : [...records]};
+  let {rows, name, words, trials} = view==="library" ? search(query) : {rows:view==="topics" ? topicRows(topic) : [...records]};
   const {cancer,kind,study,order} = Object.fromEntries(["cancer","kind","study","order"].map(k => [k, $(k).value]));
   rows = rows.filter(r => (!cancer || r.cancer===cancer) && (!study || r.study===study)
     && (!kind || (kind==="table" ? hasTable(r) : kind==="index" ? r.design : r.kind===kind)));
+  const guide = $("search-guide");
+  if (view!=="library") guide.hidden=true;
+  else if (refreshGuide) showSearchGuide(guide,clinicalHits(rows,guideCatalog),words,trials,guideCatalog,"");
   const sort = order || (view==="latest" ? "added" : "");
   if (sort) rows.sort((a,b) => b[sort].localeCompare(a[sort]));
   $("reset").hidden = !(cancer || kind || study || order);
@@ -713,11 +831,11 @@ document.addEventListener("click", event => {
   }
   if (b.id==="jump") jump();
   if (b.id==="paper-name") $("paper").scrollTop=0;
-  if (b.id==="more") {limit+=20; renderList();}
+  if (b.id==="more") {limit+=20; renderList(false);}
   if (b.id==="reset") {filters(); limit=20; renderList();}
 });
 $("close").onclick=$("back").onclick=()=>$("paper").close();
-$("filters").onchange=()=>{limit=20; renderList();};
+$("filters").onchange=event=>{limit=20; renderList(event.target.id!=="order");};
 $("query").oninput=()=>{
   if(view!=="library") show("library",$("query").value);
   else {limit=20; renderList(); updateAddress(); window.scrollTo(0,0);}

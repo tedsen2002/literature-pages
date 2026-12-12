@@ -13,8 +13,137 @@ function trialNormalizer(names) {
 }
 
 if (typeof module !== "undefined") module.exports = trialNormalizer;
-const normalizeTrial = trialNormalizer(["ADOPT", "APPROACH", "Brazil-TNT", "CHHiP", "CHISEL", "FAST-Forward", "FLAME", "HYPART", "HYPO-RT-PC", "HYPRO", "HypoG-01", "LUSTRE", "MASTERPLAN", "MC1635", "MIRAGE", "NCT02704156", "NRG-BR002", "NRG-GU005", "PACE-A", "PACE-B", "PACE-C", "PACE-NODES", "PRELUMEN", "PRIDE", "PROFIT", "RAPIDO", "RISinG", "ROADS", "RTOG-0848", "RTOG-1112", "SABRINA", "STELLAR", "TNTCRT", "TOFFEE", "UNION"]);
+const trialNames = ["adopt", "approach", "brazil-tnt", "chhip", "chisel", "fast-forward", "flame", "hypart", "hypo-rt-pc", "hypro", "hypog-01", "lustre", "masterplan", "mc1635", "mirage", "nct02704156", "nrg-br002", "nrg-gu005", "pace-a", "pace-b", "pace-c", "pace-nodes", "prelumen", "pride", "profit", "rapido", "rising", "roads", "rtog-0848", "rtog-1112", "sabrina", "stellar", "tntcrt", "toffee", "union"];
+const normalizeTrial = trialNormalizer(trialNames);
+const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
+  .replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const cancerNames = {prostate:"前列腺癌", lung:"肺癌", breast:"乳癌", rectum:"直腸癌",
+  oligomets:"寡轉移", pancreas:"胰臟癌", HCC:"肝細胞癌", "CNS tumors":"中樞神經腫瘤",
+  endometrial:"子宮內膜癌", "head and neck":"頭頸癌", esophageal:"食道癌", lymphoma:"淋巴瘤",
+  "knee osteoarthritis":"膝骨關節炎"};
+const questions = {
+  omd_general_evidence_selection_design:["選案與試驗設計","寡轉移加做局部治療，哪些研究能回答存活問題？"],
+  omd_liver_lung_abdominal_local_ablation:["肝、肺與腹腔消融","肝、肺或腹腔寡轉移，局部治療如何選擇？"],
+  omd_bone_spine_sbrt_outcomes_safety:["骨與脊椎轉移","骨轉移做 SBRT 能改善止痛嗎？要留意哪些風險？"],
+  omd_prostate_primary_and_mdt_integration:["前列腺癌原發灶與轉移灶","前列腺癌照射原發灶與轉移灶，各有什麼效益？"],
+  omd_disease_specific_systemic_integration:["局部與全身治療整合","全身治療加上轉移灶消融，效果因癌別而異嗎？"],
+  omd_planning_imaging_qa_constraints:["影像、規劃與劑量限制","影像融合與既往照射如何影響靶區規劃？"],
+  omd_safety_qol_endpoint_standardization:["生活品質與安全性","SBRT 後的生活品質與安全性如何比較？"],
+  cns_adult_glioma_fractionation_reirradiation:["成人膠質瘤與再照射","成人膠質瘤初診和復發時，能否縮短放療療程？"],
+  cns_particle_modality_functional_toxicity:["質子與長期功能","腦瘤使用質子放療，能保留更多認知及其他功能嗎？"],
+  cns_pediatric_primary_tumor_control_late_effects:["兒童腦瘤與晚期效應","兒童腦瘤如何兼顧疾病控制與長期生活品質？"],
+  cns_advanced_imaging_diagnosis_response:["進階影像與治療反應","進階磁振造影能區分腫瘤類型和治療後變化嗎？"],
+  brain_metastasis_systemic_local_decision:["腦轉移與局部治療","腦轉移手術後如何控制手術床復發？"],
+  cns_cross_tumor_evidence_context:["年度研究回顧","2023 年回顧涵蓋哪些腦瘤與腦膜轉移研究？"],
+  early_small_hcc_local_therapy:["早期與小型肝癌","早期肝細胞癌如何比較 SBRT、消融與手術？"],
+  hcc_sbrt_guidance:["SBRT 選案與指引","哪些肝細胞癌患者可考慮 SBRT？"],
+  hcc_tace_salvage_advanced_integration:["栓塞後補救與進展期治療","肝癌栓塞後仍有殘存病灶，SBRT 能改善哪些結果？"],
+  hcc_particle_modern_rt:["粒子治療","肝癌接受粒子治療的結果會隨腫瘤大小而異嗎？"],
+  hcc_imaging_functional_technical:["影像與功能肝保護","功能影像能幫助減少正常肝組織受照嗎？"],
+  pancreas_stage_directed_rt_role:["切除前後的放療","胰臟癌在手術前後加做放療，有哪些效益？"],
+  pancreas_lapc_rt_outcomes:["局部晚期與症狀控制","局部晚期胰臟癌做 SBRT 能控制疾病或減輕疼痛嗎？"],
+  pancreas_recurrent_metastatic_radioimmunochemotherapy:["復發、轉移與免疫治療","胰臟癌復發或轉移時，放療合併免疫治療的證據如何？"],
+  pancreas_precision_rt_planning:["質子與磁振導引","胰臟放療如何兼顧腫瘤照射與胃腸道保護？"],
+  pancreas_gi_hpb_context:["消化道與肝膽胰共識","消化道腫瘤綜述和肝膽胰共識能回答哪些問題？"],
+  rectum_tnt_long_term_efficacy:["TNT 長期療效","全程新輔助治療（TNT）能改善長期存活嗎？"],
+  rectum_tnt_sequence_intensification:["化療時序與強化","化療放在化放療之前或之後，有何差別？"],
+  rectum_fractionation_local_selection:["短程與長程放療","短程放療後是否接化療，如何影響療效和毒性？"],
+  rectum_pmmr_immunotherapy_integration:["pMMR／MSS 與免疫治療","pMMR／MSS 直腸癌術前加免疫治療有何利弊？"],
+  rectum_organ_preservation_toxicity_surgery:["器官保留與手術品質","治療後能保留直腸嗎？長期風險如何？"],
+  breast_fractionation_whole_partial_boost:["照射範圍、分次與加量","能否縮短乳癌放療療程，或縮小照射範圍？"],
+  breast_regional_nodal_pmrt_reconstruction:["淋巴照射、PMRT 與重建","乳房切除後何時需要放療？重建後能縮短療程嗎？"],
+  breast_cardiac_lung_late_toxicity:["心肺劑量與晚期毒性","平均心臟劑量能反映晚期風險嗎？"],
+  breast_proton_modality_selection:["質子與光子治療","質子降低心肺劑量，能減少哪些副作用？"],
+  breast_reirradiation_local_recurrence:["復發後再照射","局部復發後，各中心如何評估再照射？"],
+  breast_planning_qa_implementation:["擺位與計畫品質","擺位與計畫品質如何影響乳癌放療？"],
+  lung_early_stage_local_treatment_choice:["早期肺癌的局部治療","早期肺癌如何比較手術、SBRT 與其他放療？"],
+  lung_sclc_thoracic_rt_fractionation:["小細胞肺癌胸腔放療","小細胞肺癌的分期如何影響胸腔放療選擇？"],
+  lung_locally_advanced_rt_systemic_integration:["局部晚期與全身治療","局部晚期肺癌能縮短放療療程嗎？"],
+  lung_rt_immunotherapy_integration:["放療與免疫治療","早期肺癌接受 SBRT 時，加免疫治療有幫助嗎？"],
+  lung_central_reirradiation_toxicity:["中央型病灶與再照射","超中央型病灶和胸腔再照射各有哪些風險？"],
+  lung_particle_therapy_evidence:["粒子治療","質子與光子治療的肺部及心臟風險有何差別？"],
+  lung_planning_motion_qa_imaging:["呼吸管理與計畫品質","呼吸管理與計畫審查能改善什麼？"],
+  lung_cross_disease_context:["跨癌別研究","跨癌別的放療研究能回答哪些肺癌問題？"],
+  prostate_localized_definitive_rt_choices:["局限性根治放療","局限性前列腺癌如何選擇根治放療的分次？"],
+  prostate_focal_boost_dose_intensification:["局部加強與劑量強化","局部加強照射能改善哪些治療結果？"],
+  prostate_pelvic_nodal_high_risk_integration:["高風險與骨盆淋巴","高風險患者的照射範圍與荷爾蒙治療如何搭配？"],
+  prostate_postoperative_salvage_bed_rt:["術後與挽救放療","術後何時照射？如何選擇分次與合併治療？"],
+  prostate_radiorecurrent_local_salvage:["放療後局部復發","放療後局部復發有哪些挽救治療選項？"],
+  prostate_oligorecurrent_metastatic_integration:["寡復發與轉移","局部放療如何與全身治療搭配？"],
+  prostate_particle_therapy_evidence:["粒子治療","粒子治療的療效、毒性與生活品質證據如何？"],
+  prostate_mri_adaptive_planning_diagnostics:["影像與治療規劃","影像導引與適應性放療如何影響治療？"],
+  prostate_implementation_access_value:["醫療可近性與價值","放療的可近性與成本如何影響實務選擇？"]
+};
 
+// Both pages pass all filtered hits, before pagination. For a named trial,
+// mentions and related documents do not count as reports of the trial.
+function clinicalHits(rows, catalog) {
+  return rows.map(r=>({group:r.group,cancer:r.cancer,pmid:r.pmid,
+    trial:r.reference ? "" : r.series || catalog.names[r.pmid]}));
+}
+function relatedQuestions(rows, words, names, catalog) {
+  if (!words.some(w=>w.length>1 || /\p{Script=Han}/u.test(w))) return [];
+  const matches = new Map();
+  for (const {group, cancer, pmid, trial} of rows) {
+    if (!catalog.topics[group] || !questions[group] || (names.length && !names.includes(trial))) continue;
+    if (!matches.has(group)) matches.set(group, {group,cancer,count:0,pmids:new Set()});
+    const match = matches.get(group);
+    match.count++;
+    if (pmid) match.pmids.add(pmid);
+  }
+  for (const match of matches.values()) {
+    const score = p => p.pmids.filter(id=>match.pmids.has(id)).length;
+    match.comparisons = (catalog.presets[match.group] || []).filter(p=>score(p)>0)
+      .sort((a,b)=>score(b)-score(a));
+  }
+  return [...matches.values()].sort((a,b)=>b.count-a.count ||
+    b.comparisons.length-a.comparisons.length || a.group.localeCompare(b.group));
+}
+
+function guideContent(match, catalog, base) {
+  const {group,cancer,comparisons} = match;
+  const {lead,points,as_of} = catalog.topics[group];
+  const url = new URLSearchParams({cancer:cancer==="CNS tumors"?"cns":cancer.toLowerCase(),topic:group});
+  const links = comparisons.map(({title,pmids})=>{
+    const params = new URLSearchParams(url);
+    params.set("view","compare");
+    params.set("papers",pmids.join(","));
+    const names = [...new Set(pmids.map(id=>catalog.names[id]).filter(Boolean))];
+    return `<a href="${esc(base+"?"+params)}"><span>${esc(title)}${names.length>1 ? `<small>${esc(names.join(" · "))}</small>` : ""}</span><span aria-hidden="true">→</span></a>`;
+  });
+  return `<div class="guide-body">
+    <div><h2>${esc(questions[group][1])}</h2>
+      <p>${esc(lead)}</p>
+      <div class="guide-meta"><a href="${esc(base+"?"+url)}">完整臨床問題 ↗</a><span>綜合結論截至 ${esc(as_of || catalog.as_of)}</span></div>
+    </div>
+    ${links.length ? `<div class="guide-links"><b>研究比較</b>${links.join("")}</div>` : ""}
+  </div>
+  <details><summary>結論依據與來源</summary>
+    ${points.map(([heading,body,ids])=>`<div class="guide-point"><b>${esc(heading)}</b><p>${esc(body)}</p>
+      ${ids.map(id=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/">PMID ${esc(id)} ↗</a>`).join(" ")}</div>`).join("")}
+    <small>依本題代表文獻整理，部分資料限於摘要。</small>
+  </details>`;
+}
+
+function showSearchGuide(root, rows, words, names, catalog, base) {
+  const matches = relatedQuestions(rows,words,names,catalog);
+  root.hidden = !matches.length;
+  if (!matches.length) { root.replaceChildren(); return; }
+  const label = m => cancerNames[m.cancer]+" · "+questions[m.group][0]+
+    (names.length ? "（直接報告 "+m.count+" 篇）" : "（"+m.count+" 篇）");
+  const picker = matches.length===1 ? `<span>${esc(label(matches[0]))}</span>` :
+    `<select aria-label="切換相關臨床問題">${matches.map(m=>`<option>${esc(label(m))}</option>`).join("")}</select>`;
+  root.innerHTML = `<div class="guide-top"><b>相關臨床問題${matches.length>1?" · "+matches.length+" 題":""}</b>${picker}</div><div class="guide-answer"></div>`;
+  const show = m => root.querySelector(".guide-answer").innerHTML=guideContent(m,catalog,base);
+  const select = root.querySelector("select");
+  if (select) select.onchange = ()=>show(matches[select.selectedIndex]);
+  show(matches[0]);
+}
+
+if (typeof module !== "undefined") module.exports = {clinicalHits, relatedQuestions, guideContent, questions};
+
+const guideData = document.getElementById("guide-data");
+const guideCatalog = guideData && JSON.parse(guideData.textContent);
 const queryParams = new URLSearchParams(window.location.search);
 const FILTER_PARAMS = [
   ["q", ".filter-search"],
@@ -68,6 +197,7 @@ function applyInitialQueryParams(root) {
 
 function searchTokens(root) {
   return normalizeTrial(controlValue(root, ".filter-search") || "")
+    .replace(/https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?/g, "$1")
     .replace(/([\p{Script=Han}])([a-z0-9])/gu, "$1 $2")
     .replace(/([a-z0-9])([\p{Script=Han}])/gu, "$1 $2")
     .replace(/https?:\/\/(dx\.)?doi\.org\//g, " ")
@@ -215,19 +345,27 @@ function syncQueryString(root) {
   history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
 }
 
-function applyFilterRoot(root) {
+function applyFilterRoot(root, refreshGuide=true) {
   const target = document.querySelector(root.dataset.filterTarget);
   if (!target) return;
   const itemSelector = root.dataset.filterItems || ".filter-item";
   const items = Array.from(target.querySelectorAll(itemSelector));
   sortFilterItems(root, items);
   const tokens = searchTokens(root);
+  const hits = [];
   let count = 0;
   items.forEach((item) => {
     const visible = itemMatches(item, root, tokens);
     item.classList.toggle("hidden", !visible);
-    if (visible) count += 1;
+    if (visible) {
+      count += 1;
+      if (guideCatalog) hits.push(item.dataset);
+    }
   });
+  if (guideCatalog && refreshGuide) {
+    const trials = trialNames.filter(name=>tokens.includes(name));
+    showSearchGuide(document.getElementById("search-guide"),hits,tokens,trials,guideCatalog,"clinical.html");
+  }
   updateFilterSections(target);
   updateNestedMatches(root, items);
   updateToggleLabel(root);
@@ -276,7 +414,7 @@ document.querySelectorAll(".filter-panel").forEach((root) => {
   applyInitialQueryParams(root);
   root.querySelectorAll("input, select").forEach((control) => {
     control.addEventListener("input", () => {
-      applyFilterRoot(root);
+      applyFilterRoot(root, !control.classList.contains("filter-sort"));
       syncQueryString(root);
     });
   });
