@@ -13,7 +13,7 @@ function trialNormalizer(names) {
 }
 
 if (typeof module !== "undefined") module.exports = trialNormalizer;
-const normalizeTrial = trialNormalizer(["Brazil-TNT", "CHHiP", "CHISEL", "FAST-Forward", "FLAME", "HYPART", "HYPO-RT-PC", "HYPRO", "HypoG-01", "LUSTRE", "MC1635", "MIRAGE", "NRG-GU005", "PACE-A", "PACE-B", "PACE-C", "PACE-NODES", "PRELUMEN", "PROFIT", "RAPIDO", "STELLAR", "TNTCRT", "TOFFEE", "UNION"]);
+const normalizeTrial = trialNormalizer(["ADOPT", "APPROACH", "Brazil-TNT", "CHHiP", "CHISEL", "FAST-Forward", "FLAME", "HYPART", "HYPO-RT-PC", "HYPRO", "HypoG-01", "LUSTRE", "MASTERPLAN", "MC1635", "MIRAGE", "NCT02704156", "NRG-BR002", "NRG-GU005", "PACE-A", "PACE-B", "PACE-C", "PACE-NODES", "PRELUMEN", "PRIDE", "PROFIT", "RAPIDO", "RISinG", "ROADS", "RTOG-0848", "RTOG-1112", "SABRINA", "STELLAR", "TNTCRT", "TOFFEE", "UNION"]);
 
 const queryParams = new URLSearchParams(window.location.search);
 const FILTER_PARAMS = [
