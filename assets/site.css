@@ -621,3 +621,25 @@ footer {
   .guide-links{padding:8px 12px 3px}
   .guide-links a{min-height:40px}
 }
+
+:root{--bg:#f4f8f9;--accent:#1b5999;--text:#132c37;--line:#d8e3e7}
+body:has(.subnav){font-family:"Noto Sans","Microsoft JhengHei","PingFang TC",sans-serif}
+.subnav,.subnav nav,.wordmark{display:flex;align-items:center;gap:26px}
+.subnav{background:white;min-height:73px;padding:0 3%;border-bottom:1px solid var(--line)}
+.subnav a{font-size:15px;font-weight:600;color:#486573;white-space:nowrap}
+.subnav a.active,.subnav svg{color:#00665b}
+.subnav nav a.active{box-shadow:0 3px #00665b;padding:5px 0}
+.subnav a:hover{text-decoration:none;color:#00665b}
+.subnav .wordmark{font-weight:760;font-size:23px;gap:10px;color:#132c37}
+.subnav form{flex:1;max-width:480px;margin-left:auto}
+.subnav input{width:100%;border-radius:10px;padding:10px;background:#f4f8f9;border:1px solid #c6d6db;font:inherit}
+.panel h1{font-size:24px;margin:0 0 10px}
+.topic-article-list .article-card{padding:10px}
+.topic-article-list small{color:var(--muted)}
+@media(max-width:880px){
+  .subnav{display:grid;grid-template-columns:auto minmax(0,1fr);padding:10px 3%;gap:8px}
+  .subnav .wordmark{font-size:18px;gap:6px}
+  .subnav input{font-size:14px}
+  .subnav nav{grid-area:2/1/3/-1;justify-content:space-between;gap:5px}
+  .subnav nav a{font-size:14px}
+}
