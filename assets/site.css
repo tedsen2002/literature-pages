@@ -589,6 +589,8 @@ footer {
 .search-guide[hidden]{display:none}
 .guide-top,.guide-meta{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:var(--guide-dim);font-size:13px}
 .guide-top b,.guide-links b{color:var(--guide-accent);font-size:14px}
+.guide-answer+.guide-top{margin-top:8px}
+.guide-top button{background:transparent;border:0;cursor:pointer;padding:7px 0;color:var(--guide-accent);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .guide-top select{max-width:100%;font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:white;color:inherit}
 .guide-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,32%);gap:16px 32px;margin-top:8px;align-items:start}
 .guide-body>div:only-child{grid-column:1/-1}
@@ -613,6 +615,7 @@ footer {
   .search-guide{padding:13px 14px}
   .guide-body{grid-template-columns:1fr;gap:10px}
   .guide-top{gap:4px 10px}
+  .guide-top button{min-height:44px}
   .guide-top select{flex:0 0 100%;width:100%;min-height:40px}
   .search-guide h2{font-size:18px}
   .guide-links{padding:8px 12px 3px}

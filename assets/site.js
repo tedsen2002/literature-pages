@@ -1,4 +1,4 @@
-const SEARCH_SYNONYMS = [{"zh": ["肝癌", "肝細胞癌"], "en": ["HCC", "hepatocellular"]}, {"zh": ["胰臟癌", "胰腺癌"], "en": ["pancreatic", "pancreas"]}, {"zh": ["直腸癌"], "en": ["rectal", "rectum"]}, {"zh": ["食道癌", "食管癌"], "en": ["esophageal", "oesophageal", "ESCC"]}, {"zh": ["頭頸癌", "頭頸部癌"], "en": ["head and neck", "HNSCC"]}, {"zh": ["淋巴瘤", "淋巴癌"], "en": ["lymphoma"]}, {"zh": ["肺癌"], "en": ["lung cancer", "NSCLC", "SCLC"]}, {"zh": ["前列腺", "攝護腺"], "en": ["prostate"]}, {"zh": ["乳癌"], "en": ["breast cancer"]}, {"zh": ["腦轉移"], "en": ["brain metastases", "brain metastasis", "brain metastatic"]}, {"zh": ["腦瘤", "膠質瘤", "膠質母細胞瘤"], "en": ["glioma", "glioblastoma", "brain tumor", "brain tumour", "ependymoma"]}, {"zh": ["寡轉移"], "en": ["oligometastatic", "oligometastasis", "oligometastases", "oligoprogressive", "oligoprogression"]}, {"zh": ["骨轉移"], "en": ["bone metastases", "bone metastasis", "spine metastases", "spinal metastases"]}, {"zh": ["放射手術"], "en": ["radiosurgery", "SRS"]}, {"zh": ["立體定位"], "en": ["SBRT", "SABR", "stereotactic"]}, {"zh": ["質子"], "en": ["proton"]}, {"zh": ["低分次", "大分割"], "en": ["hypofractionation", "hypofractionated"]}, {"zh": ["超低分次", "超大分割"], "en": ["ultrahypofractionation", "ultra-hypofractionation", "ultrahypofractionated", "ultra-hypofractionated"]}, {"zh": ["全腦"], "en": ["WBRT", "whole brain", "whole-brain"]}, {"zh": ["同步化", "化放療", "化學放射"], "en": ["chemoradiotherapy", "chemoradiation"]}, {"zh": ["全程前導", "全程新輔助"], "en": ["TNT", "total neoadjuvant"]}, {"zh": ["荷爾蒙", "雄性素"], "en": ["ADT", "androgen deprivation"]}, {"zh": ["免疫治療"], "en": ["immunotherapy", "immune checkpoint", "PD-1", "PD-L1"]}, {"zh": ["器官保留", "觀察等待"], "en": ["organ preservation", "watch-and-wait", "watch and wait"]}, {"zh": ["加強照射", "追加劑量"], "en": ["boost"]}, {"zh": ["部分乳房"], "en": ["partial breast", "PBI", "APBI"]}, {"zh": ["近接"], "en": ["brachytherapy"]}, {"zh": ["再照射", "再次放療"], "en": ["re-irradiation", "reirradiation"]}, {"zh": ["生活品質"], "en": ["quality of life", "QoL"]}, {"zh": ["統合分析"], "en": ["meta-analysis", "meta analysis"]}];
+const SEARCH_SYNONYMS = [{"zh": ["肝癌", "肝細胞癌"], "en": ["HCC", "hepatocellular"]}, {"zh": ["胰臟癌", "胰腺癌"], "en": ["pancreatic", "pancreas"]}, {"zh": ["直腸癌"], "en": ["rectal", "rectum"]}, {"zh": ["食道癌", "食管癌"], "en": ["esophageal", "oesophageal", "ESCC"]}, {"zh": ["頭頸癌", "頭頸部癌"], "en": ["head and neck", "HNSCC"]}, {"zh": ["淋巴瘤", "淋巴癌"], "en": ["lymphoma"]}, {"zh": ["肺癌"], "en": ["lung cancer", "NSCLC", "SCLC"]}, {"zh": ["前列腺", "攝護腺", "前列腺癌", "攝護腺癌"], "en": ["prostate"]}, {"zh": ["乳癌", "乳房癌"], "en": ["breast cancer", "breast carcinoma"]}, {"zh": ["腦轉移"], "en": ["brain metastases", "brain metastasis", "brain metastatic"]}, {"zh": ["腦瘤", "膠質瘤"], "en": ["glioma", "brain tumor", "brain tumour", "ependymoma"]}, {"zh": ["膠質母細胞瘤", "神經膠母細胞瘤"], "en": ["glioblastoma", "GBM"]}, {"zh": ["高齡", "老年", "年長者"], "en": ["elderly", "older adults", "older patients"]}, {"zh": ["放療", "放射治療"], "en": ["radiotherapy", "radiation therapy", "RT"]}, {"zh": ["副作用", "不良反應", "不良事件", "毒性"], "en": ["toxicity", "toxicities", "adverse events", "side effects"]}, {"zh": ["寡轉移"], "en": ["oligometastatic", "oligometastasis", "oligometastases", "oligoprogressive", "oligoprogression"]}, {"zh": ["骨轉移"], "en": ["bone metastases", "bone metastasis", "spine metastases", "spinal metastases"]}, {"zh": ["放射手術"], "en": ["radiosurgery", "SRS"]}, {"zh": ["立體定位"], "en": ["SBRT", "SABR", "stereotactic"]}, {"zh": ["質子"], "en": ["proton"]}, {"zh": ["低分次", "大分割"], "en": ["hypofractionation", "hypofractionated"]}, {"zh": ["超低分次", "超大分割"], "en": ["ultrahypofractionation", "ultra-hypofractionation", "ultrahypofractionated", "ultra-hypofractionated"]}, {"zh": ["全腦"], "en": ["WBRT", "whole brain", "whole-brain"]}, {"zh": ["同步化", "化放療", "化學放射"], "en": ["chemoradiotherapy", "chemoradiation"]}, {"zh": ["全程前導", "全程新輔助"], "en": ["TNT", "total neoadjuvant"]}, {"zh": ["荷爾蒙", "雄性素"], "en": ["ADT", "androgen deprivation"]}, {"zh": ["免疫治療"], "en": ["immunotherapy", "immune checkpoint", "PD-1", "PD-L1"]}, {"zh": ["器官保留", "觀察等待"], "en": ["organ preservation", "watch-and-wait", "watch and wait"]}, {"zh": ["保肛", "保留肛門", "保留括約肌", "括約肌保留"], "en": ["sphincter preservation", "sphincter-preserving", "sphincter-saving", "sphincter sparing"]}, {"zh": ["加強照射", "追加劑量"], "en": ["boost"]}, {"zh": ["部分乳房"], "en": ["partial breast", "PBI", "APBI"]}, {"zh": ["近接"], "en": ["brachytherapy"]}, {"zh": ["再照射", "再次放療"], "en": ["re-irradiation", "reirradiation"]}, {"zh": ["生活品質"], "en": ["quality of life", "QoL"]}, {"zh": ["統合分析"], "en": ["meta-analysis", "meta analysis"]}];
 // Normalize only known trial names. Do not remove punctuation from DOI or ordinary search terms.
 function trialNormalizer(names) {
   const norm = text => text.toLowerCase();
@@ -15,6 +15,110 @@ function trialNormalizer(names) {
 if (typeof module !== "undefined") module.exports = trialNormalizer;
 const trialNames = ["adopt", "approach", "brazil-tnt", "chhip", "chisel", "fast-forward", "flame", "hypart", "hypo-rt-pc", "hypro", "hypog-01", "lustre", "masterplan", "mc1635", "mirage", "nct02704156", "nrg-br002", "nrg-gu005", "neo-dratec", "pace-a", "pace-b", "pace-c", "pace-nodes", "prelumen", "pride", "profit", "rapido", "rising", "roads", "rtog-0848", "rtog-1112", "sabrina", "stellar", "tntcrt", "toffee", "union"];
 const normalizeTrial = trialNormalizer(trialNames);
+// Shared by the clinical explorer, question guide and static article filters.
+function searchLanguage(synonyms, normalizeTrial) {
+  const norm = text => text.normalize("NFKC").toLowerCase().replace(/[‐‑‒–—−]/g, "-");
+  const terms = new Map();
+  for (const group of synonyms) {
+    const alternatives = [...group.zh,...group.en].map(norm);
+    for (const term of alternatives) terms.set(term,alternatives);
+  }
+  const zh = synonyms.flatMap(g=>g.zh).sort((a,b)=>b.length-a.length);
+  const digits = "零一二三四五六七八九";
+  const spelled = "one two three four five six seven eight nine ten".split(" ");
+  function units(text) {
+    return text
+      .replace(/[一二兩三四五六七八九十]+(?=\s*(?:次|週|周|分次))/g, n=>{
+        n=n.replace("兩","二");
+        if (n.length===1) return n==="十" ? 10 : digits.indexOf(n);
+        if (!/^[一二三四五六七八九]?十[一二三四五六七八九]?$/.test(n)) return n;
+        const [t,u]=n.split("十");
+        return (t ? digits.indexOf(t) : 1)*10+(u ? digits.indexOf(u) : 0);
+      })
+      .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)(?=[ -]+(?:weekly |daily )?(?:fraction|week))/g,
+        n=>spelled.indexOf(n)+1)
+      .replace(/(\d+(?:\.\d+)?)\s*gy\b/g, "$1gy")
+      .replace(/(\d+)[ -]*(?:(?:daily|weekly)\s+)?(?:fractions?\b|frs?\b|fxs?\b|分次|次(?!要|分析|手術|復發|\s*ibr\b))/g, "$1fx")
+      .replace(/(\d+)[ -]*(?:weeks?\b|週|周)/g, "$1wk")
+      .replace(/(\dgy)\s*(?:\/|in\b|分成|分|共|×|x)?\s*(\d+fx)\b/g,"$1/$2");
+  }
+  // Recognize known terms inside unspaced Chinese. Keep unknown parts as constraints.
+  function parts(word) {
+    if (!/^\p{Script=Han}+$/u.test(word)) return [word];
+    const pieces=[];
+    while (word) {
+      const first=zh.find(t=>word.startsWith(t)) || word;
+      pieces.push(first);
+      word=word.slice(first.length);
+    }
+    return pieces;
+  }
+  function tokens(input) {
+    const query = normalizeTrial(input)
+      .replace(/https?:\/\/(?:dx\.)?doi\.org\//g,"")
+      .replace(/https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?/g,"$1")
+      .replace(/\b(?:pmid|doi)\s*:/g," ");
+    return units(query).replace(/(\dgy)\s*\/\s*(\d+)(?=$|[\s,、;])/g,"$1/$2fx")
+      .replace(/(\d+fx)\s*(?:放射治療|放療)/g,"$1 ")
+      .replace(/(?:放療|放射治療)\s*(?=\d+fx)/g," ")
+      .replace(/([\p{Script=Han}])([a-z0-9])/gu,"$1 $2")
+      .replace(/([a-z0-9])([\p{Script=Han}])/gu,"$1 $2")
+      .split(/[\s、,;?？]+/).map(t=>t.replace(/[.,;。]+$/,""))
+      .filter(t=>t && t!=="pmid" && t!=="doi").flatMap(parts);
+  }
+  function index(text) {
+    const raw=norm(text);
+    return raw+" | "+units(raw);
+  }
+  function test(word) {
+    if (/^\d{6,9}$/.test(word)) return (text,r)=>r?.pmids!==undefined ?
+      r.pmids.split(" ").includes(word) : r?.pmid===word;
+    if (/^10\.\d{4,9}\//.test(word)) return (text,r)=>r?.doi?.toLowerCase()===word;
+    let options=terms.get(word) || [word];
+    if (word==="腦瘤" || word==="膠質瘤") options=options.concat(terms.get("gbm") || []);
+    const checks=options.map(t=>{
+      if (/^\d+(?:\.\d+)?(?:gy(?:\/\d+fx)?|fx|wk)$/.test(t)) {
+        const unit=new RegExp("(?<![a-z0-9.])"+t.replace(".","\\.")+"(?![a-z0-9])");
+        return text=>unit.test(text);
+      }
+      if (/^[a-z0-9]{1,3}$/.test(t) || /^\d+$/.test(t)) {
+        const boundary=new RegExp("(^|[^a-z0-9])"+t+"($|[^a-z0-9])");
+        return text=>boundary.test(text);
+      }
+      return text=>text.includes(t);
+    });
+    return text=>checks.some(check=>check(text));
+  }
+  return {tokens,index,test};
+}
+
+function makeSearch(records, synonyms) {
+  const names = new Set(records.flatMap(r => [r.series, r.design?.trial.split("｜")[0]])
+    .filter(name => name && /^[a-z][a-z0-9-]+$/i.test(name)));
+  const language=searchLanguage(synonyms,trialNormalizer(names));
+  const index = records.map(r => {
+    const heading = language.index([r.label, r.title, r.author, r.series].join(" "));
+    const body = language.index([r.search, r.study, r.cancer, r.theme, r.topic, r.journal].join(" "));
+    return {r,heading,text:heading+" | "+body};
+  });
+  function search(input) {
+    const words = language.tokens(input), tests = words.map(language.test);
+    const trials = [...names].filter(n => words.includes(n.toLowerCase()));
+    const name = trials[0];
+    const hits = index.filter(({text,r}) => tests.every(test => test(text,r)));
+    function rank({r,heading}) {
+      if (name && r.series === name && !r.reference) return r.main ? 0 : 1;
+      if (name && r.design?.trial.split("｜")[0] === name) return 1;
+      if (r.reference) return 4;
+      return words.some(t => heading.includes(t)) ? 2 : 3;
+    }
+    return {name, words, trials, rows:hits.sort((a,b) => rank(a)-rank(b)).map(e => e.r)};
+  }
+  search.language=language;
+  return search;
+}
+
+if (typeof module !== "undefined") module.exports = makeSearch;
 const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
   .replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const cancerNames = {prostate:"前列腺癌", lung:"肺癌", breast:"乳癌", rectum:"直腸癌",
@@ -85,7 +189,7 @@ function clinicalHits(rows, catalog) {
   return rows.map(r=>({group:r.group,cancer:r.cancer,pmid:r.pmid,
     trial:r.reference ? "" : r.series || catalog.names[r.pmid]}));
 }
-function relatedQuestions(rows, words, names, catalog) {
+function relatedQuestions(rows, words, names, catalog, pool=[]) {
   if (!words.some(w=>w.length>1 || /\p{Script=Han}/u.test(w))) return [];
   const matches = new Map();
   for (const {group, cancer, pmid, trial} of rows) {
@@ -94,6 +198,28 @@ function relatedQuestions(rows, words, names, catalog) {
     const match = matches.get(group);
     match.count++;
     if (pmid) match.pmids.add(pmid);
+  }
+  // A match in the synthesis belongs to the question, not to every article
+  // under it. Keep the article count and comparison eligibility unchanged.
+  if (pool.length && !names.length && !words.some(w=>/^\d{6,9}$|^10\.\d{4,9}\//.test(w))) {
+    const tests=words.map(catalog.language.test);
+    const groups=new Map(pool.map(r=>[r.group,r.cancer]));
+    for (const [group,cancer] of groups) {
+      const topic=catalog.topics[group];
+      if (!topic || !questions[group]) continue;
+      const title=[cancerNames[cancer],...questions[group]].join(" ");
+      const contains=text=>{
+        const index=catalog.language.index(text);
+        return tests.every(test=>test(index));
+      };
+      const source=contains(title) ? "題目" : contains(title+" "+topic.lead) ? "結論" : "";
+      const section=!source && topic.points.find(([h,t])=>contains(title+" "+h+" "+t));
+      if (!source && !section) continue;
+      const match=matches.get(group) || {group,cancer,count:0,pmids:new Set()};
+      match.source=source || "結論段落";
+      if (section && !match.count) match.section=section;
+      matches.set(group,match);
+    }
   }
   // A named cancer takes priority over incidental mentions in other fields.
   const terms = new Set([...words, words.join(" ")]);
@@ -109,7 +235,8 @@ function relatedQuestions(rows, words, names, catalog) {
     match.comparisons = (catalog.presets[match.group] || []).filter(p=>score(p)>0)
       .sort((a,b)=>score(b)-score(a));
   }
-  return [...matches.values()].sort((a,b)=>b.directCancer-a.directCancer || b.setting-a.setting || b.count-a.count ||
+  return [...matches.values()].sort((a,b)=>b.directCancer-a.directCancer || b.setting-a.setting ||
+    Boolean(b.source)-Boolean(a.source) || b.count-a.count ||
     b.comparisons.length-a.comparisons.length || a.group.localeCompare(b.group));
 }
 
@@ -120,6 +247,8 @@ function synthesisLabel(points) {
 function guideContent(match, catalog, base) {
   const {group,cancer,comparisons} = match;
   const {lead,points,as_of} = catalog.topics[group];
+  const point=([heading,body,ids])=>`<div class="guide-point"><b>${esc(heading)}</b><p>${esc(body)}</p>
+    ${ids.map(id=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/">PMID ${esc(id)} ↗</a>`).join(" ")}</div>`;
   const url = new URLSearchParams({cancer:cancer==="CNS tumors"?"cns":cancer.toLowerCase(),topic:group});
   const links = comparisons.map(({title,pmids})=>{
     const params = new URLSearchParams(url);
@@ -130,37 +259,86 @@ function guideContent(match, catalog, base) {
   });
   return `<div class="guide-body">
     <div><h2>${esc(questions[group][1])}</h2>
-      <p>${esc(lead)}</p>
+      ${match.section ? point(match.section) : `<p>${esc(lead)}</p>`}
       <div class="guide-meta"><a href="${esc(base+"?"+url)}">完整臨床問題 ↗</a><span>${synthesisLabel(points)} · 截至 ${esc(as_of || catalog.as_of)}</span></div>
     </div>
     ${links.length ? `<div class="guide-links"><b>研究比較</b>${links.join("")}</div>` : ""}
   </div>
-  <details><summary>結論依據與來源</summary>
-    ${points.map(([heading,body,ids])=>`<div class="guide-point"><b>${esc(heading)}</b><p>${esc(body)}</p>
-      ${ids.map(id=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/">PMID ${esc(id)} ↗</a>`).join(" ")}</div>`).join("")}
+  <details><summary>${match.section ? "本題結論與其他依據" : "結論依據與來源"}</summary>
+    ${match.section ? `<p>${esc(lead)}</p>` : ""}
+    ${points.filter(p=>p!==match.section).map(point).join("")}
     <small>依本題代表文獻整理，部分資料限於摘要。</small>
   </details>`;
 }
 
-function showSearchGuide(root, rows, words, names, catalog, base) {
-  const matches = relatedQuestions(rows,words,names,catalog);
-  root.hidden = !matches.length;
-  if (!matches.length) { root.replaceChildren(); return; }
+function searchSuggestions(rows, words, names, pool, language) {
+  if (!words.length || names.length || words.some(w=>/^\d{6,9}$|^10\.\d{4,9}\//.test(w))) return [];
+  const options=[];
+  if (words.includes("保肛")) options.push("直腸癌 器官保留");
+  if (!rows.length) {
+    const pair=words.find(w=>w.includes("gy/") && w.endsWith("fx"));
+    if (pair) {
+      for (const unit of pair.split("/")) {
+        options.push(words.map(w=>w===pair ? unit.replace("gy"," Gy").replace("fx"," 次") : w).join(" "));
+      }
+    }
+    const labels=[...new Set(pool.map(r=>cancerNames[r.cancer]).filter(Boolean))];
+    for (const word of words) {
+      const matches=language.test(word);
+      const label=labels.find(name=>matches(name));
+      if (label && !words.includes("保肛")) options.push(label);
+    }
+    if (!options.length && words.length>1) options.push(...words.filter(w=>/\p{Script=Han}/u.test(w)));
+  }
+  return [...new Set(options)].filter(q=>{
+    if (language.tokens(q).join(" ")===words.join(" ")) return false;
+    const tests=language.tokens(q).map(language.test);
+    return pool.some(r=>{
+      const text=language.index([r.title,r.search,r.cancer,r.topic].join(" "));
+      return tests.every(test=>test(text,r));
+    });
+  }).slice(0,3);
+}
+
+function showSearchGuide(root, rows, words, names, catalog, base, pool, input) {
+  const matches = relatedQuestions(rows,words,names,catalog,pool);
+  const suggestions=searchSuggestions(rows,words,names,pool,catalog.language);
+  root.hidden = !matches.length && !suggestions.length;
+  root.replaceChildren();
+  if (suggestions.length) {
+    const links=document.createElement("div");
+    links.className="guide-top";
+    links.textContent=rows.length ? "延伸搜尋" : "試試改搜";
+    for (const q of suggestions) {
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=q;
+      button.onclick=()=>{
+        input.value=q;
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        input.focus();
+      };
+      links.append(button);
+    }
+    root.append(links);
+  }
+  if (!matches.length) return;
   const label = m => cancerNames[m.cancer]+" · "+questions[m.group][0]+
-    (names.length ? "（直接報告 "+m.count+" 篇）" : "（"+m.count+" 篇）");
+    (!m.count ? "（符合"+m.source+"）" : names.length ? "（直接報告 "+m.count+" 篇）" : "（"+m.count+" 篇）");
   const picker = matches.length===1 ? `<span>${esc(label(matches[0]))}</span>` :
     `<select aria-label="切換相關臨床問題">${matches.map(m=>`<option>${esc(label(m))}</option>`).join("")}</select>`;
-  root.innerHTML = `<div class="guide-top"><b>相關臨床問題${matches.length>1?" · "+matches.length+" 題":""}</b>${picker}</div><div class="guide-answer"></div>`;
+  root.insertAdjacentHTML("afterbegin",`<div class="guide-top"><b>相關臨床問題${matches.length>1?" · "+matches.length+" 題":""}</b>${picker}</div><div class="guide-answer"></div>`);
   const show = m => root.querySelector(".guide-answer").innerHTML=guideContent(m,catalog,base);
   const select = root.querySelector("select");
   if (select) select.onchange = ()=>show(matches[select.selectedIndex]);
   show(matches[0]);
 }
 
-if (typeof module !== "undefined") module.exports = {clinicalHits, relatedQuestions, guideContent, questions};
+if (typeof module !== "undefined") module.exports = {clinicalHits, relatedQuestions, guideContent, questions, searchSuggestions};
 
+const language = searchLanguage(SEARCH_SYNONYMS, normalizeTrial);
 const guideData = document.getElementById("guide-data");
-const guideCatalog = guideData && {...JSON.parse(guideData.textContent),synonyms:SEARCH_SYNONYMS};
+const guideCatalog = guideData && {...JSON.parse(guideData.textContent),synonyms:SEARCH_SYNONYMS,language};
 const queryParams = new URLSearchParams(window.location.search);
 const FILTER_PARAMS = [
   ["q", ".filter-search"],
@@ -215,50 +393,15 @@ function applyInitialQueryParams(root) {
 }
 
 function searchTokens(root) {
-  return normalizeTrial(controlValue(root, ".filter-search") || "")
-    .replace(/https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?/g, "$1")
-    .replace(/([\p{Script=Han}])([a-z0-9])/gu, "$1 $2")
-    .replace(/([a-z0-9])([\p{Script=Han}])/gu, "$1 $2")
-    .replace(/https?:\/\/(dx\.)?doi\.org\//g, " ")
-    .replace(/\b(pmid|doi)\s*:/g, " ")
-    .split(/[\s、，,；;]+/)
-    .map((token) => token.replace(/[.,;]+$/, ""))
-    .filter((token) => token && token !== "pmid" && token !== "doi");
+  return language.tokens(controlValue(root, ".filter-search"));
 }
 
-function escapeRegExp(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function searchAlternatives(token) {
-  const hits = SEARCH_SYNONYMS.map((group) => ({
-    group,
-    term: group.zh.find((term) => token.includes(term))
-      || (group.en.some((term) => term.toLowerCase() === token) ? token : ""),
-  })).filter((hit) => hit.term);
-  // 「超低分次」 also contains 「低分次」: keep only the most specific Chinese match.
-  const kept = hits.filter((hit) => !hits.some((other) => other.term.length > hit.term.length && other.term.includes(hit.term)));
-  const alternatives = [token];
-  kept.forEach(({ group }) => [...group.zh, ...group.en].forEach((term) => {
-    const lower = term.toLowerCase();
-    if (!alternatives.includes(lower)) alternatives.push(lower);
-  }));
-  return alternatives;
-}
-
+const itemText = new WeakMap();
+const tokenTests = new Map();
 function tokenMatches(item, token) {
-  return searchAlternatives(token).some((term) => termMatches(item, term));
-}
-
-function termMatches(item, token) {
-  const pmids = item.dataset.pmids !== undefined ? item.dataset.pmids : item.dataset.pmid;
-  if (/^\d{6,9}$/.test(token) && pmids !== undefined) return pmids.split(" ").includes(token);
-  if (/^10\.\d{4,9}\//.test(token) && item.dataset.doi !== undefined) return item.dataset.doi === token;
-  const haystack = item.dataset.search || "";
-  if (/^[a-z0-9]{1,3}$/.test(token) || /^\d+$/.test(token)) {
-    return new RegExp("(^|[^a-z0-9])" + escapeRegExp(token) + "($|[^a-z0-9])").test(haystack);
-  }
-  return haystack.includes(token);
+  if (!itemText.has(item)) itemText.set(item, language.index(item.dataset.search || ""));
+  if (!tokenTests.has(token)) tokenTests.set(token, language.test(token));
+  return tokenTests.get(token)(itemText.get(item), item.dataset);
 }
 
 function itemMatches(item, root, tokens = searchTokens(root)) {
@@ -372,6 +515,7 @@ function applyFilterRoot(root, refreshGuide=true) {
   const itemSelector = root.dataset.filterItems || ".filter-item";
   const items = Array.from(target.querySelectorAll(itemSelector));
   sortFilterItems(root, items);
+  tokenTests.clear();
   const tokens = searchTokens(root);
   const hits = [];
   let count = 0;
@@ -385,7 +529,8 @@ function applyFilterRoot(root, refreshGuide=true) {
   });
   if (guideCatalog && refreshGuide) {
     const trials = trialNames.filter(name=>tokens.includes(name));
-    showSearchGuide(document.getElementById("search-guide"),hits,tokens,trials,guideCatalog,"clinical.html");
+    const pool = items.filter(item=>itemMatches(item,root,[])).map(item=>item.dataset);
+    showSearchGuide(document.getElementById("search-guide"),hits,tokens,trials,guideCatalog,"clinical.html",pool,root.querySelector(".filter-search"));
   }
   updateFilterSections(target);
   updateNestedMatches(root, items);
@@ -393,7 +538,11 @@ function applyFilterRoot(root, refreshGuide=true) {
   const visibleCount = document.getElementById("visibleCount");
   const emptyState = document.getElementById("emptyState");
   if (visibleCount) visibleCount.textContent = String(count);
-  if (emptyState) emptyState.classList.toggle("hidden", count !== 0);
+  if (emptyState) {
+    emptyState.classList.toggle("hidden", count !== 0);
+    if (guideCatalog && !count) emptyState.textContent = document.querySelector("#search-guide .guide-answer")
+      ? "只有臨床問題或結論符合搜尋。" : "沒有符合目前篩選條件的文獻。";
+  }
 }
 
 function clearFiltersHiding(target) {
