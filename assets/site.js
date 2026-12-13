@@ -1,4 +1,4 @@
-const SEARCH_SYNONYMS = [{"zh": ["肝癌", "肝細胞癌"], "en": ["HCC", "hepatocellular"]}, {"zh": ["胰臟癌", "胰腺癌"], "en": ["pancreatic", "pancreas"]}, {"zh": ["直腸癌"], "en": ["rectal", "rectum"]}, {"zh": ["肺癌"], "en": ["lung cancer", "NSCLC", "SCLC"]}, {"zh": ["前列腺", "攝護腺"], "en": ["prostate"]}, {"zh": ["乳癌"], "en": ["breast cancer"]}, {"zh": ["腦轉移"], "en": ["brain metastases", "brain metastasis", "brain metastatic"]}, {"zh": ["腦瘤", "膠質瘤", "膠質母細胞瘤"], "en": ["glioma", "glioblastoma", "brain tumor", "brain tumour", "ependymoma"]}, {"zh": ["寡轉移"], "en": ["oligometastatic", "oligometastasis", "oligometastases", "oligoprogressive", "oligoprogression"]}, {"zh": ["骨轉移"], "en": ["bone metastases", "bone metastasis", "spine metastases", "spinal metastases"]}, {"zh": ["放射手術"], "en": ["radiosurgery", "SRS"]}, {"zh": ["立體定位"], "en": ["SBRT", "SABR", "stereotactic"]}, {"zh": ["質子"], "en": ["proton"]}, {"zh": ["低分次", "大分割"], "en": ["hypofractionation", "hypofractionated"]}, {"zh": ["超低分次", "超大分割"], "en": ["ultrahypofractionation", "ultra-hypofractionation", "ultrahypofractionated", "ultra-hypofractionated"]}, {"zh": ["全腦"], "en": ["WBRT", "whole brain", "whole-brain"]}, {"zh": ["同步化", "化放療", "化學放射"], "en": ["chemoradiotherapy", "chemoradiation"]}, {"zh": ["全程前導", "全程新輔助"], "en": ["TNT", "total neoadjuvant"]}, {"zh": ["荷爾蒙", "雄性素"], "en": ["ADT", "androgen deprivation"]}, {"zh": ["免疫治療"], "en": ["immunotherapy", "immune checkpoint", "PD-1", "PD-L1"]}, {"zh": ["器官保留", "觀察等待"], "en": ["organ preservation", "watch-and-wait", "watch and wait"]}, {"zh": ["加強照射", "追加劑量"], "en": ["boost"]}, {"zh": ["部分乳房"], "en": ["partial breast", "PBI", "APBI"]}, {"zh": ["近接"], "en": ["brachytherapy"]}, {"zh": ["再照射", "再次放療"], "en": ["re-irradiation", "reirradiation"]}, {"zh": ["生活品質"], "en": ["quality of life", "QoL"]}, {"zh": ["統合分析"], "en": ["meta-analysis", "meta analysis"]}];
+const SEARCH_SYNONYMS = [{"zh": ["肝癌", "肝細胞癌"], "en": ["HCC", "hepatocellular"]}, {"zh": ["胰臟癌", "胰腺癌"], "en": ["pancreatic", "pancreas"]}, {"zh": ["直腸癌"], "en": ["rectal", "rectum"]}, {"zh": ["食道癌", "食管癌"], "en": ["esophageal", "oesophageal", "ESCC"]}, {"zh": ["頭頸癌", "頭頸部癌"], "en": ["head and neck", "HNSCC"]}, {"zh": ["淋巴瘤", "淋巴癌"], "en": ["lymphoma"]}, {"zh": ["肺癌"], "en": ["lung cancer", "NSCLC", "SCLC"]}, {"zh": ["前列腺", "攝護腺"], "en": ["prostate"]}, {"zh": ["乳癌"], "en": ["breast cancer"]}, {"zh": ["腦轉移"], "en": ["brain metastases", "brain metastasis", "brain metastatic"]}, {"zh": ["腦瘤", "膠質瘤", "膠質母細胞瘤"], "en": ["glioma", "glioblastoma", "brain tumor", "brain tumour", "ependymoma"]}, {"zh": ["寡轉移"], "en": ["oligometastatic", "oligometastasis", "oligometastases", "oligoprogressive", "oligoprogression"]}, {"zh": ["骨轉移"], "en": ["bone metastases", "bone metastasis", "spine metastases", "spinal metastases"]}, {"zh": ["放射手術"], "en": ["radiosurgery", "SRS"]}, {"zh": ["立體定位"], "en": ["SBRT", "SABR", "stereotactic"]}, {"zh": ["質子"], "en": ["proton"]}, {"zh": ["低分次", "大分割"], "en": ["hypofractionation", "hypofractionated"]}, {"zh": ["超低分次", "超大分割"], "en": ["ultrahypofractionation", "ultra-hypofractionation", "ultrahypofractionated", "ultra-hypofractionated"]}, {"zh": ["全腦"], "en": ["WBRT", "whole brain", "whole-brain"]}, {"zh": ["同步化", "化放療", "化學放射"], "en": ["chemoradiotherapy", "chemoradiation"]}, {"zh": ["全程前導", "全程新輔助"], "en": ["TNT", "total neoadjuvant"]}, {"zh": ["荷爾蒙", "雄性素"], "en": ["ADT", "androgen deprivation"]}, {"zh": ["免疫治療"], "en": ["immunotherapy", "immune checkpoint", "PD-1", "PD-L1"]}, {"zh": ["器官保留", "觀察等待"], "en": ["organ preservation", "watch-and-wait", "watch and wait"]}, {"zh": ["加強照射", "追加劑量"], "en": ["boost"]}, {"zh": ["部分乳房"], "en": ["partial breast", "PBI", "APBI"]}, {"zh": ["近接"], "en": ["brachytherapy"]}, {"zh": ["再照射", "再次放療"], "en": ["re-irradiation", "reirradiation"]}, {"zh": ["生活品質"], "en": ["quality of life", "QoL"]}, {"zh": ["統合分析"], "en": ["meta-analysis", "meta analysis"]}];
 // Normalize only known trial names. Do not remove punctuation from DOI or ordinary search terms.
 function trialNormalizer(names) {
   const norm = text => text.toLowerCase();
@@ -13,7 +13,7 @@ function trialNormalizer(names) {
 }
 
 if (typeof module !== "undefined") module.exports = trialNormalizer;
-const trialNames = ["adopt", "approach", "brazil-tnt", "chhip", "chisel", "fast-forward", "flame", "hypart", "hypo-rt-pc", "hypro", "hypog-01", "lustre", "masterplan", "mc1635", "mirage", "nct02704156", "nrg-br002", "nrg-gu005", "pace-a", "pace-b", "pace-c", "pace-nodes", "prelumen", "pride", "profit", "rapido", "rising", "roads", "rtog-0848", "rtog-1112", "sabrina", "stellar", "tntcrt", "toffee", "union"];
+const trialNames = ["adopt", "approach", "brazil-tnt", "chhip", "chisel", "fast-forward", "flame", "hypart", "hypo-rt-pc", "hypro", "hypog-01", "lustre", "masterplan", "mc1635", "mirage", "nct02704156", "nrg-br002", "nrg-gu005", "neo-dratec", "pace-a", "pace-b", "pace-c", "pace-nodes", "prelumen", "pride", "profit", "rapido", "rising", "roads", "rtog-0848", "rtog-1112", "sabrina", "stellar", "tntcrt", "toffee", "union"];
 const normalizeTrial = trialNormalizer(trialNames);
 const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
   .replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -22,6 +22,10 @@ const cancerNames = {prostate:"前列腺癌", lung:"肺癌", breast:"乳癌", re
   endometrial:"子宮內膜癌", "head and neck":"頭頸癌", esophageal:"食道癌", lymphoma:"淋巴瘤",
   "knee osteoarthritis":"膝骨關節炎"};
 const questions = {
+  esophageal_neoadjuvant_chemoradiation_dose:["術前放化療劑量","可切除的胸段食道鱗癌，術前放化療加量有幫助嗎？"],
+  esophageal_definitive_chemoradiation_dose:["根治性放化療劑量","局部晚期食道癌，根治性同步放化療加量能改善存活嗎？"],
+  hn_reirradiation_selection_planning_toxicity:["頭頸癌再照射","頭頸部鱗癌在照射範圍內復發或出現第二原發癌，如何評估再照射？"],
+  lymphoma_extranodal_isrt:["結外淋巴瘤照射範圍","結外淋巴瘤的放療範圍，如何依器官和治療情境決定？"],
   omd_general_evidence_selection_design:["選案與試驗設計","寡轉移加做局部治療，哪些研究能回答存活問題？"],
   omd_liver_lung_abdominal_local_ablation:["肝、肺與腹腔消融","肝、肺或腹腔寡轉移，局部治療如何選擇？"],
   omd_bone_spine_sbrt_outcomes_safety:["骨與脊椎轉移","骨轉移做 SBRT 能改善止痛嗎？要留意哪些風險？"],
@@ -91,13 +95,26 @@ function relatedQuestions(rows, words, names, catalog) {
     match.count++;
     if (pmid) match.pmids.add(pmid);
   }
+  // A named cancer takes priority over incidental mentions in other fields.
+  const terms = new Set([...words, words.join(" ")]);
+  for (const {en,zh} of catalog.synonyms) {
+    if ([...en,...zh].some(alias=>terms.has(alias.toLowerCase()))) zh.forEach(label=>terms.add(label));
+  }
   for (const match of matches.values()) {
+    const label = cancerNames[match.cancer];
+    match.directCancer = terms.has(match.cancer.toLowerCase()) || terms.has(label) ||
+      words.some(word=>word.startsWith(label));
+    match.setting = words.some(word=>questions[match.group][0].includes(word));
     const score = p => p.pmids.filter(id=>match.pmids.has(id)).length;
     match.comparisons = (catalog.presets[match.group] || []).filter(p=>score(p)>0)
       .sort((a,b)=>score(b)-score(a));
   }
-  return [...matches.values()].sort((a,b)=>b.count-a.count ||
+  return [...matches.values()].sort((a,b)=>b.directCancer-a.directCancer || b.setting-a.setting || b.count-a.count ||
     b.comparisons.length-a.comparisons.length || a.group.localeCompare(b.group));
+}
+
+function synthesisLabel(points) {
+  return new Set(points.flatMap(point=>point[2])).size===1 ? "單篇重點" : "綜合結論";
 }
 
 function guideContent(match, catalog, base) {
@@ -114,7 +131,7 @@ function guideContent(match, catalog, base) {
   return `<div class="guide-body">
     <div><h2>${esc(questions[group][1])}</h2>
       <p>${esc(lead)}</p>
-      <div class="guide-meta"><a href="${esc(base+"?"+url)}">完整臨床問題 ↗</a><span>綜合結論截至 ${esc(as_of || catalog.as_of)}</span></div>
+      <div class="guide-meta"><a href="${esc(base+"?"+url)}">完整臨床問題 ↗</a><span>${synthesisLabel(points)} · 截至 ${esc(as_of || catalog.as_of)}</span></div>
     </div>
     ${links.length ? `<div class="guide-links"><b>研究比較</b>${links.join("")}</div>` : ""}
   </div>
@@ -143,7 +160,7 @@ function showSearchGuide(root, rows, words, names, catalog, base) {
 if (typeof module !== "undefined") module.exports = {clinicalHits, relatedQuestions, guideContent, questions};
 
 const guideData = document.getElementById("guide-data");
-const guideCatalog = guideData && JSON.parse(guideData.textContent);
+const guideCatalog = guideData && {...JSON.parse(guideData.textContent),synonyms:SEARCH_SYNONYMS};
 const queryParams = new URLSearchParams(window.location.search);
 const FILTER_PARAMS = [
   ["q", ".filter-search"],
@@ -151,6 +168,7 @@ const FILTER_PARAMS = [
   ["theme", ".filter-theme"],
   ["priority", ".filter-priority"],
   ["study", ".filter-study"],
+  ["scope", ".filter-scope"],
   ["sort", ".filter-sort"],
 ];
 
@@ -190,6 +208,7 @@ function applyInitialQueryParams(root) {
   setControlValue(root, ".filter-theme", queryValue("theme", "topic_theme"));
   setControlValue(root, ".filter-priority", queryValue("priority"));
   setControlValue(root, ".filter-study", queryValue("study"));
+  setControlValue(root, ".filter-scope", queryValue("scope"));
   setControlValue(root, ".filter-sort", queryValue("sort"));
   const manual = root.querySelector(".filter-manual");
   if (manual && queryValue("manual") === "1") manual.checked = true;
@@ -247,6 +266,8 @@ function itemMatches(item, root, tokens = searchTokens(root)) {
   const theme = controlValue(root, ".filter-theme");
   const priority = controlValue(root, ".filter-priority");
   const study = controlValue(root, ".filter-study");
+  const scope = controlValue(root, ".filter-scope");
+  if (scope && item.dataset.scope !== scope) return false;
   const manualOnly = controlChecked(root, ".filter-manual");
   const nestedSelector = root.dataset.nestedItems;
   const nestedMatch = () => Boolean(nestedSelector) && tokens.length > 0
