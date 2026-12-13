@@ -84,7 +84,7 @@ select{max-width:165px;min-height:37px;border:1px solid #cadade;border-radius:7p
 .table-wrap{overflow-x:auto;margin:12px 0 20px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
 th,td{padding:12px;border:1px solid var(--line);vertical-align:top}
 th{color:var(--deep);background:#e7f5f2}table tr:nth-child(even) td{background:var(--bg)}
-.designs{table-layout:fixed;min-width:690px}.designs th:first-child{width:110px}.designs caption{margin-bottom:8px;text-align:left;font-size:13px;color:var(--dim)}
+.designs{table-layout:fixed;min-width:690px}.designs th:first-child{width:128px}.designs caption{margin-bottom:8px;text-align:left;font-size:13px;color:var(--dim)}
 .designs button{font-size:13px;margin-top:6px}.visually-hidden{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 dialog{border:0;border-radius:16px;padding:0;max-height:92dvh;width:min(1040px,96vw);max-width:100%;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#0b233a88}body:has(dialog[open]){overflow:hidden}
@@ -110,7 +110,7 @@ dialog::backdrop{background:#0b233a88}body:has(dialog[open]){overflow:hidden}
   .track button{display:grid;grid-template-columns:68px 1fr;gap:0 6px;border:0;border-left:2px solid #bdded8;padding:8px 0 8px 14px;margin-left:4px}
   .track button:before{top:15px;left:-6px}.track span{grid-column:2}.track b{font-size:15px}.track small{font-size:12px}
   .row,.compare,.timeline,.conclusions{padding:14px}.tools{position:static;margin-top:10px}.row:has(.tools:not(:empty)) .meta{padding:0}
-  .choices{grid-template-columns:1fr}.designs th:first-child{position:sticky;left:0;width:76px}.designs{min-width:535px}
+  .choices{grid-template-columns:1fr}
   .dialog-bar{padding:10px 12px}#reading{padding:18px 14px}#paper-title{font-size:18px}
   .clinical-table{min-width:0}.clinical-table thead{display:none}.clinical-table tr,.clinical-table td{display:block}.clinical-table tr{margin-bottom:14px}
   .clinical-table td:before{content:attr(data-label);display:block;font-weight:bold;color:var(--teal);font-size:13px}
@@ -124,11 +124,7 @@ dialog::backdrop{background:#0b233a88}body:has(dialog[open]){overflow:hidden}
 #paper-name{font-weight:bold;color:var(--teal);font-size:14px}
 #actions,.dialog-bar>button:not(#paper-name){flex-shrink:0}
 .scope,.extract{font-size:13px;color:var(--dim)}.extract{margin-right:10px}
-.swipe{display:none}
 @media(max-width:800px){
-  .designs.cols2{min-width:0}.designs td,.designs th{padding:8px 6px;font-size:13px}
-  .designs th:first-child{width:48px}.designs .cite{font-size:12px}.designs .cite a{display:block}
-  .swipe{display:block;color:var(--teal);margin-top:8px}
   .dialog-bar{gap:7px;flex-wrap:wrap}#paper-name{order:1;width:100%;font-size:13px}
   .search input::placeholder{color:var(--dim)}
 }
@@ -194,14 +190,37 @@ dialog::backdrop{background:#0b233a88}body:has(dialog[open]){overflow:hidden}
 .result-note strong{color:var(--deep);margin-right:8px}
 .compare-mode button{font-size:15px;padding:6px 17px}
 .compare-mode small,.report-type{font-size:13px;color:var(--dim);font-weight:400}
-.report-type{display:block;margin-top:4px}
+.compare .table-wrap{overflow:visible}
+.designs thead{position:sticky;top:73px;z-index:1}
+.designs thead th{background:var(--deep);color:white}
+.report-type{display:block;margin-top:2px;color:#c4e9e3}
+.report-actions{display:flex;align-items:center;gap:18px}
+.report-actions button,.report-actions button:hover{color:#fff;font-weight:500}
+.report-actions .link{text-decoration:underline}
+.report-label{display:none}
+.focus-field{display:block;width:fit-content;margin-top:5px;background:#dde8ff;color:#204986;border-radius:5px;font-size:12px;padding:1px 6px}
+@media(max-width:800px){
+  .designs,.designs thead,.designs tbody,.designs tr{display:block;min-width:0}
+  .designs thead{position:static}
+  .designs thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+  .designs thead th{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:none;border-bottom:1px solid #326b67}
+  .report-actions{gap:10px;flex-shrink:0}
+  .report-actions button{min-height:38px;margin:0}
+  .designs tbody tr{margin-top:10px}
+  .designs tbody th:first-child{display:flex;align-items:center;gap:10px;width:100%;position:sticky;top:102px;background:var(--mint);padding:7px 10px;border:0}
+  .focus-field{margin-top:0}
+  .designs tbody tr td{display:grid;grid-template-columns:clamp(80px,27%,145px) minmax(0,1fr);gap:10px;background:white;padding:9px 6px;border:0;border-bottom:1px solid var(--line)}
+  .report-label{display:block;color:var(--deep);font-size:13px;text-wrap:pretty}
+  .designs .cite a{display:block}
+}
 @media(max-width:620px){
   .presets b,.compare-mode small{width:100%}
   .compare .chips button{min-height:40px}
-  .compare .table-wrap{max-height:78dvh}
-  .designs thead{position:sticky;top:0;z-index:1}
-  .designs.cols3{min-width:650px}
-  .designs button{min-height:32px}
+  .compare-mode button{font-size:14px;padding:6px 10px}
+}
+@media(max-width:359px){
+  .designs thead th{display:block;padding-bottom:0}
+  .designs tbody tr td{grid-template-columns:1fr;gap:2px}
 }
 @media(max-width:1520px){#switcher span{display:block;margin:0}}
 @media(max-width:1140px){#switcher{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -642,6 +661,60 @@ function showSearchGuide(root, rows, words, names, catalog, base, pool, input) {
 
 if (typeof module !== "undefined") module.exports = {clinicalHits, relatedQuestions, guideContent, questions, searchSuggestions};
 </script>
+<script>// Reading cues for the reviewed sets in outcomes.json. Keys ignore display order.
+// Only highlight concerns covered by each set's note. Never compare percentages.
+const comparisonFocus = {
+  "39413377,42593775": ["design","comparison","primary_endpoint"],
+  "36113498,39413377,42476886": ["follow_up","safety"],
+  "41389860,41655576": ["design","safety"],
+  "38986769,42492015,42507974": ["population","comparison","follow_up"],
+  "38851990,41548612": ["primary_endpoint","follow_up"],
+  "37991196,42134381": ["population","comparison","follow_up"],
+  "37914139,40842574": ["safety","limit"],
+  "38550605,40097073": ["comparison","safety"],
+  "39298144,41275977": ["primary_endpoint","follow_up","safety"],
+  "37087060,41275977": ["primary_endpoint","follow_up"],
+  "42764105,42842849": ["population","design","efficacy"],
+  "36355260,42570798": ["design","comparison"],
+  "40010843,41689093": ["primary_endpoint"],
+  "39977417,41006930": ["population","safety"],
+  "36421345,39699905": ["population","comparison"],
+  "42456089,42914998": ["population","comparison","primary_endpoint"],
+  "35240087,36471691": ["population","design","survival"],
+};
+
+function comparisonView(chosen, preset, requested, designFields) {
+  const protocols = chosen.filter(r=>r.outcome?.kind==="計畫書");
+  const plansOnly = protocols.length===chosen.length;
+  const mode = plansOnly ? "design" : ["results","design"].includes(requested) ? requested : "overview";
+  const design = [["population","收案族群"],["design","研究設計"],["comparison","治療方案"],
+    ["primary_endpoint","主要終點"],["follow_up","追蹤"]];
+  const results = [["efficacy","療效與控制"],["survival","總存活"],["safety","毒性與生活品質"],["limit","解讀限制"]];
+  const fields = mode==="design" ? designFields.map(([k,label])=>[k,k==="primary_endpoint" ? "主要終點" : label])
+    : mode==="results" ? [["context","適用情境"],...results] : [...design,...results];
+  const focus = preset ? comparisonFocus[chosen.map(r=>r.pmid).sort().join(",")] || [] : [];
+  const rows = fields.map(([key,label])=>({
+    key, label, highlight:focus.includes(key),
+    cells:chosen.map(r=>r.design[key] || r.outcome?.[key] || "未提供")
+  }));
+
+  const series = chosen.map(r=>r.series).filter(Boolean);
+  const repeated = series.filter((s,i)=>series.indexOf(s)!==i);
+  const sameTrial = series.length===chosen.length && new Set(series).size===1;
+  const heading = plansOnly ? "僅比較研究設計" : sameTrial ? "同一試驗" : "不可直接排名";
+  const warnings = [];
+  if (repeated.length) warnings.push(`${repeated[0]} 的報告可能使用不同分析人數，請勿相加。`);
+  if (chosen.some(r=>r.outcome?.kind.includes("統合分析"))) warnings.push("統合分析可能納入相同研究，請核對納入範圍。");
+  if (protocols.length && !plansOnly) warnings.push("計畫書僅供對照設計，尚未報告結果。");
+  if (chosen.some(r=>r.pmid==="42013852")) warnings.push("腎細胞癌與乳癌的結果不宜互相外推。");
+  const note = preset?.note || (plansOnly ? "計畫書尚未報告療效與毒性。" : "請先核對族群、治療組、終點及追蹤時間。各篇數字只供研究內比較。");
+  const names = chosen.map(r=>r.label.split("｜")[0]);
+  const labels = names.map((n,i)=>names.indexOf(n)===names.lastIndexOf(n) ? n : chosen[i].label);
+  return {mode, plansOnly, heading, note, warnings, labels, rows};
+}
+
+if (typeof module!=="undefined") module.exports = {comparisonView,comparisonFocus};
+</script>
 <script>const $ = id => document.getElementById(id);
 const data = JSON.parse($("data").textContent);
 const {records} = data;
@@ -672,7 +745,7 @@ const databaseOnly = new Set(data.databaseOnly);
 const indexes = data.groups.filter(g=>g.indexed);
 const selections = new Map(indexes.map(g=>[g.slug,new Set()]));
 const comparisonTopics = new Map();
-const designViews = new Set();
+const modeByTopic = new Map();
 const comparisonTopic = c => comparisonTopics.get(c) || indexes.find(g=>g.cancer===c)?.slug;
 const selectedCount = c => indexes.filter(g=>g.cancer===c).reduce((n,g)=>n+selections.get(g.slug).size,0);
 const cancerKey = c => c==="CNS tumors" ? "cns" : c.toLowerCase();
@@ -704,7 +777,7 @@ function updateAddress() {
     url.searchParams.set("topic",slug);
     const pmids = [...selections.get(slug)].map(id=>byId.get(id).pmid);
     if (pmids.length) url.searchParams.set("papers",pmids.join(","));
-    if (designViews.has(slug)) url.searchParams.set("mode","design");
+    if (modeByTopic.has(slug)) url.searchParams.set("mode",modeByTopic.get(slug));
   }
   if (view==="topics" && topic!==groups()[0].slug) url.searchParams.set("topic",topic);
   if (view!=="topics") url.searchParams.set("view",view);
@@ -905,7 +978,6 @@ function filters() {
   options("study","研究類型",values("study").map(s=>[s,pool.some(r=>r.study===s && r.curated)?s:s+"（自動判定）"]));
   $("order").value="";
 }
-const outcomeFields = [["context","適用情境"],["efficacy","療效與控制"],["survival","總存活"],["safety","副作用與生活品質"],["limit","解讀限制"]];
 function validPapers(slug, pmids) {
   return pmids.length<=3 && new Set(pmids).size===pmids.length && pmids.every(pmid=>{
     const paper=byId.get("pmid-"+pmid);
@@ -915,32 +987,24 @@ function validPapers(slug, pmids) {
 function selectPapers(slug, pmids) {
   if (!validPapers(slug,pmids)) return;
   selections.set(slug,new Set(pmids.map(pmid=>"pmid-"+pmid)));
-  designViews.delete(slug);
+  modeByTopic.delete(slug);
 }
+const comparisonModes = [["overview","總覽"],["results","臨床結果"],["design","研究設計"]];
 function comparisonTable(chosen, preset, slug) {
   if (chosen.length<2) return "";
-  const protocols = chosen.filter(r=>r.outcome?.kind==="計畫書");
-  const design = protocols.length===chosen.length || designViews.has(slug);
-  const fields = design ? data.fields : outcomeFields;
-  const series = chosen.map(r=>r.series).filter(Boolean);
-  const warnings = [];
-  if (series.length!==new Set(series).size) warnings.push("同一試驗的報告，病人人數請勿相加。");
-  if (chosen.some(r=>r.outcome?.kind.includes("統合分析"))) warnings.push("統合分析可能包含重複研究。");
-  if (protocols.length && protocols.length<chosen.length) warnings.push("計畫書僅供對照設計。");
-  if (slug==="omd_disease_specific_systemic_integration" && chosen.some(r=>r.pmid==="42013852")) warnings.push("腎細胞癌與乳癌的結果不宜互相外推。");
-  const note = preset?.note || "請先核對族群、治療組、終點及追蹤時間。各篇數字只供研究內比較，不能用來排名。";
-  return `<div class="result-note"><strong>解讀重點</strong> ${esc(note)} ${warnings.join(" ")}</div>
-    <div class="chips compare-mode" role="group" aria-label="比較內容">
-    ${protocols.length===chosen.length ? "<b>研究設計</b>" :
-      `<button data-mode="results" aria-pressed="${!design}">臨床結果</button><button data-mode="design" aria-pressed="${design}">研究設計</button>`}
-    <small>${design?"":"部分依摘要整理 · "}請核對各篇原文</small></div>
-    ${chosen.length===3 ? '<small class="swipe">左右滑動查看三份報告 →</small>' : ""}
-    <div class="table-wrap"><table class="designs cols${chosen.length}"><caption class="visually-hidden">${design?"研究設計":"臨床結果"}比較</caption>
-    <thead><tr><th scope="col">報告</th>${chosen.map(r => `<th scope="col">${esc(r.label)}<span class="report-type">${esc(r.outcome?.kind)}</span>
-      <button class="link" data-paper="${r.id}" data-table="yes">查看臨床表 ↗</button>　<button data-pick="${r.id}" aria-label="移除 ${esc(r.label)}">移除</button></th>`).join("")}</tr></thead>
-    <tbody>${fields.map(([key,label]) => `<tr><th scope="row">${esc(key==="primary_endpoint"?"主要終點":label)}</th>${chosen.map(r=>
-      `<td>${esc((design ? r.design[key] : r.outcome?.[key]) || "未提供")}</td>`).join("")}</tr>`).join("")}
-    <tr><th scope="row">來源</th>${chosen.map(r=>`<td>${citation(r)}</td>`).join("")}</tr></tbody></table></div>`;
+  const {mode, plansOnly, heading, note, warnings, labels, rows} = comparisonView(chosen,preset,modeByTopic.get(slug),data.fields);
+  const controls = plansOnly ? "<b>研究設計</b>" : comparisonModes.map(([key,name])=>
+    `<button data-mode="${key}" aria-pressed="${key===mode}">${name}</button>`).join("");
+  const row = (name,cells,highlight=false) => `<tr><th scope="row">${esc(name)}${highlight ? '<small class="focus-field">留意差異</small>' : ""}</th>
+    ${cells.map((cell,i)=>`<td><b class="report-label" aria-hidden="true">${esc(labels[i]).replace("｜","<br>")}</b><div>${cell}</div></td>`).join("")}</tr>`;
+  return `<div class="result-note"><strong>${heading}</strong> ${esc(note)} ${esc(warnings.join(" "))}</div>
+    <div class="chips compare-mode" role="group" aria-label="比較內容">${controls}
+    <small>部分依摘要整理 · 請核對各篇原文</small></div>
+    <div class="table-wrap"><table class="designs"><caption class="visually-hidden">${comparisonModes.find(([key])=>key===mode)[1]}比較</caption>
+    <thead><tr><th scope="col">報告</th>${chosen.map(r => `<th scope="col"><div>${esc(r.label)}<span class="report-type">${esc(r.outcome?.kind)}</span></div>
+      <div class="report-actions"><button class="link" data-paper="${r.id}" data-table="yes">查看臨床表 ↗</button><button data-pick="${r.id}" aria-label="移除 ${esc(r.label)}">移除</button></div></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r=>row(r.label,r.cells.map(esc),r.highlight)).join("")}
+    ${row("來源",chosen.map(citation))}</tbody></table></div>`;
 }
 function compare() {
   const slug = comparisonTopic(active);
@@ -1067,8 +1131,8 @@ document.addEventListener("click", event => {
     if (d.papers) showComparisonStart();
   }
   if (d.mode) {
-    if (d.mode==="design") designViews.add(comparisonTopic(active));
-    else designViews.delete(comparisonTopic(active));
+    if (d.mode==="overview") modeByTopic.delete(comparisonTopic(active));
+    else modeByTopic.set(comparisonTopic(active),d.mode);
     $("intro").innerHTML=compare();
     updateAddress();
     $("intro").querySelector(`[data-mode="${d.mode}"]`).focus({preventScroll:true});
@@ -1095,7 +1159,7 @@ const initialView = params.get("view");
 if (initialView==="compare" && comparisonTopic(active)) {
   const slug = comparisonTopic(active);
   if (params.has("papers")) selectPapers(slug,params.get("papers").split(","));
-  if (params.get("mode")==="design") designViews.add(slug);
+  if (["design","results"].includes(params.get("mode"))) modeByTopic.set(slug,params.get("mode"));
 }
 const initialScope = params.get("scope");
 show(params.get("q") || ["linked","database"].includes(initialScope) ? "library" :
