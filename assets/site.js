@@ -124,7 +124,8 @@ const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<",
 const cancerNames = {prostate:"前列腺癌", lung:"肺癌", breast:"乳癌", rectum:"直腸癌",
   oligomets:"寡轉移", pancreas:"胰臟癌", HCC:"肝細胞癌", "CNS tumors":"中樞神經腫瘤",
   endometrial:"子宮內膜癌", "head and neck":"頭頸癌", esophageal:"食道癌", lymphoma:"淋巴瘤",
-  "knee osteoarthritis":"膝骨關節炎", "benign musculoskeletal":"良性肌肉骨骼疾病"};
+  "knee osteoarthritis":"膝骨關節炎", "benign musculoskeletal":"良性肌肉骨骼疾病",
+  "cross-cancer / pediatric":"跨癌別與兒童"};
 const questions = {
   esophageal_neoadjuvant_chemoradiation_dose:["術前放化療劑量","可切除的胸段食道鱗癌，術前放化療加量有幫助嗎？"],
   esophageal_definitive_chemoradiation_dose:["根治性放化療劑量","局部晚期食道癌，根治性同步放化療加量能改善存活嗎？"],
@@ -186,7 +187,7 @@ const questions = {
 // Both pages pass all filtered hits, before pagination. For a named trial,
 // mentions and related documents do not count as reports of the trial.
 function clinicalHits(rows, catalog) {
-  return rows.map(r=>({group:r.group,cancer:r.cancer,pmid:r.pmid,
+  return rows.map(r=>({group:r.group,cancer:r.home,pmid:r.pmid,
     trial:r.reference ? "" : r.series || catalog.names[r.pmid]}));
 }
 function relatedQuestions(rows, words, names, catalog, pool=[]) {
@@ -203,7 +204,7 @@ function relatedQuestions(rows, words, names, catalog, pool=[]) {
   // under it. Keep the article count and comparison eligibility unchanged.
   if (pool.length && !names.length && !words.some(w=>/^\d{6,9}$|^10\.\d{4,9}\//.test(w))) {
     const tests=words.map(catalog.language.test);
-    const groups=new Map(pool.map(r=>[r.group,r.cancer]));
+    const groups=new Map(pool.map(r=>[r.group,r.home]));
     for (const [group,cancer] of groups) {
       const topic=catalog.topics[group];
       if (!topic || !questions[group]) continue;
