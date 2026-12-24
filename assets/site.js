@@ -13,7 +13,7 @@ function trialNormalizer(names) {
 }
 
 if (typeof module !== "undefined") module.exports = trialNormalizer;
-const trialNames = ["adopt", "approach", "brazil-tnt", "chhip", "chisel", "fast-forward", "flame", "hypart", "hypo-rt-pc", "hypro", "hypog-01", "lustre", "masterplan", "mc1635", "mirage", "nct02704156", "nrg-br002", "nrg-gu005", "neo-dratec", "pace-a", "pace-b", "pace-c", "pace-nodes", "prelumen", "pride", "profit", "rapido", "rising", "roads", "rtog-0848", "rtog-1112", "sabrina", "stellar", "tntcrt", "toffee", "union"];
+const trialNames = ["adopt", "approach", "brazil-tnt", "chhip", "chisel", "fast-forward", "flame", "hypart", "hypo-rt-pc", "hypro", "hypog-01", "lustre", "masterplan", "mc1635", "mirage", "nct02704156", "nrg-br002", "nrg-gu005", "neo-dratec", "pace-a", "pace-b", "pace-c", "pace-nodes", "prelumen", "pride", "profit", "rapido", "rising", "roads", "rtog-0848", "rtog-1112", "sabr-comet", "sabrina", "stellar", "tntcrt", "toffee", "union"];
 const normalizeTrial = trialNormalizer(trialNames);
 // Shared by the clinical explorer, question guide and static article filters.
 function searchLanguage(synonyms, normalizeTrial) {
