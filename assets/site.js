@@ -121,7 +121,7 @@ function makeSearch(records, synonyms) {
 if (typeof module !== "undefined") module.exports = makeSearch;
 const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
   .replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const cancerNames = {prostate:"前列腺癌", lung:"肺癌", breast:"乳癌", rectum:"直腸癌",
+const cancerNames = {prostate:"攝護腺癌", lung:"肺癌", breast:"乳癌", rectum:"直腸癌",
   oligomets:"寡轉移", pancreas:"胰臟癌", HCC:"肝細胞癌", "CNS tumors":"中樞神經腫瘤",
   endometrial:"子宮內膜癌", "head and neck":"頭頸癌", esophageal:"食道癌", lymphoma:"淋巴瘤",
   "knee osteoarthritis":"膝骨關節炎", "benign musculoskeletal":"良性肌肉骨骼疾病",
@@ -134,7 +134,7 @@ const questions = {
   omd_general_evidence_selection_design:["選案與試驗設計","寡轉移加做局部治療，哪些研究能回答存活問題？"],
   omd_liver_lung_abdominal_local_ablation:["肝、肺與腹腔消融","肝、肺或腹腔寡轉移，局部治療如何選擇？"],
   omd_bone_spine_sbrt_outcomes_safety:["骨與脊椎轉移","骨轉移做 SBRT 能改善止痛嗎？要留意哪些風險？"],
-  omd_prostate_primary_and_mdt_integration:["前列腺癌原發灶與轉移灶","前列腺癌照射原發灶與轉移灶，各有什麼效益？"],
+  omd_prostate_primary_and_mdt_integration:["攝護腺癌原發灶與轉移灶","攝護腺癌照射原發灶與轉移灶，各有什麼效益？"],
   omd_disease_specific_systemic_integration:["局部與全身治療整合","全身治療加上轉移灶消融，效果因癌別而異嗎？"],
   omd_planning_imaging_qa_constraints:["影像、規劃與劑量限制","影像融合與既往照射如何影響靶區規劃？"],
   omd_safety_qol_endpoint_standardization:["生活品質與安全性","SBRT 後的生活品質與安全性如何比較？"],
@@ -173,7 +173,7 @@ const questions = {
   lung_particle_therapy_evidence:["粒子治療","質子與光子治療的肺部及心臟風險有何差別？"],
   lung_planning_motion_qa_imaging:["呼吸管理與計畫品質","呼吸管理與計畫審查能改善什麼？"],
   lung_cross_disease_context:["跨癌別研究","跨癌別的放療研究能回答哪些肺癌問題？"],
-  prostate_localized_definitive_rt_choices:["局限性根治放療","局限性前列腺癌如何選擇根治放療的分次？"],
+  prostate_localized_definitive_rt_choices:["局限性根治放療","局限性攝護腺癌如何選擇根治放療的分次？"],
   prostate_focal_boost_dose_intensification:["局部加強與劑量強化","局部加強照射能改善哪些治療結果？"],
   prostate_pelvic_nodal_high_risk_integration:["高風險與骨盆淋巴","高風險患者的照射範圍與荷爾蒙治療如何搭配？"],
   prostate_postoperative_salvage_bed_rt:["術後與挽救放療","術後何時照射？如何選擇分次與合併治療？"],
